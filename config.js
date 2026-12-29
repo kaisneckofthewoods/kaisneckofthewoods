@@ -75,6 +75,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on TikTok",
+        "url": "https://www.tiktok.com/@kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
