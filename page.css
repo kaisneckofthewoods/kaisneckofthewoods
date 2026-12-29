@@ -1,0 +1,59 @@
+/* The links page. It responds to its own width, so the editor preview matches the real thing. */
+.lp{container-type:inline-size;position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font),system-ui,sans-serif}
+.lp *{box-sizing:border-box;min-width:0}
+.lp-scene{position:absolute;inset:auto 0 0;width:100%;height:min(46%,430px);display:block;overflow:visible}
+.lp-in{position:relative;flex:1;width:100%;max-width:560px;margin:0 auto;padding:56px 20px 28px;display:flex;flex-direction:column;gap:26px}
+.lp-who{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lp-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:40px;font-weight:700}
+.lp h1{margin:0;font-size:36px;line-height:1.05;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
+.lp h1{font-family:var(--name-font),cursive;color:var(--title)}
+.lp.script h1{font-size:50px;font-weight:400}
+.lp.script .lp-photo{font-family:var(--name-font),cursive;font-weight:400;font-size:62px;padding-right:6px}
+.lp-back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-32px 0 -8px;color:inherit;font-weight:700;text-decoration:none}
+.lp-back:hover{text-decoration:underline}
+.lp-doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lp-doors a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;height:100%;min-height:210px;padding:14px 8px 16px;border-radius:999px 999px 10px 10px;border:2px solid var(--d3);background:linear-gradient(var(--d1),var(--d2));color:var(--d5);text-align:center;text-decoration:none;font-weight:700;line-height:1.2;transition:transform .15s}
+.lp-doors a:hover{transform:translateY(-4px)}
+.lp img.lp-photo{width:144px;height:144px;background:none;padding:0;border:2px solid var(--accent)}
+.lp-doors img{width:100%;max-width:170px;aspect-ratio:1;margin-block:18px auto;border-radius:50%;border:2px solid var(--d3)}
+.lp-doors b{margin-block:auto;font:400 62px/1 var(--name-font),cursive;color:var(--d4)}
+.lp-doors span{font-size:15px}
+.lp-bio{margin:0;max-width:42ch;white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
+.lp-social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.lp-social a{width:44px;height:44px;display:grid;place-items:center;color:inherit;border-radius:50%}
+.lp svg.i{width:22px;height:22px;flex:none;fill:currentColor}
+.lp-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.lp-links a{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 20px;border-radius:var(--r);background:var(--button);color:var(--on-button);text-decoration:none;font-weight:600;line-height:1.25;box-shadow:0 3px 0 color-mix(in srgb,var(--land) 45%,transparent);transition:transform .15s}
+.lp-links a:hover{transform:translateY(-2px)}
+.lp-links a.hot{background:var(--accent);color:var(--on-accent);min-height:84px;font-size:18px}
+.lp-links span{flex:1;overflow-wrap:anywhere}
+.lp-links small{display:block;font-size:14px;font-weight:400;margin-top:2px}
+.lp a:focus-visible,.lp button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lp-foot{margin-top:auto;padding-top:20px;text-align:center}
+.lp-foot button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:var(--r);background:var(--ground);color:var(--on-ground);cursor:pointer}
+@container (min-width:820px){
+  .lp-in{max-width:1080px;padding:88px 40px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;column-gap:72px}
+  .lp-who{text-align:left;align-items:flex-start;gap:16px}
+  .lp-photo{width:136px;height:136px;font-size:52px}
+  .lp h1{font-size:52px}
+  .lp.script h1{font-size:76px}
+  .lp.script .lp-photo{font-size:82px}
+  .lp img.lp-photo{width:200px;height:200px}
+  .home img.lp-photo{width:168px;height:168px}
+  .lp-back{grid-column:1/-1;margin:-48px 0 24px}
+  .lp:not(.home) .lp-in{grid-template-rows:auto 1fr auto}
+  .home .lp-in{display:flex;max-width:860px;padding-top:56px;gap:30px}
+  .home .lp-who{align-items:center;text-align:center}
+  .home .lp-social{justify-content:center;margin:0}
+  .home .lp-doors{gap:36px}
+  .home .lp-doors a{min-height:290px;padding:22px 16px 24px}
+  .home .lp-doors b{font-size:104px}
+  .home .lp-doors img{margin-top:14px}
+  .home .lp-doors span{font-size:19px}
+  .home .lp-links{width:100%;max-width:560px;margin:0 auto}
+  .lp-bio{font-size:18px}
+  .lp-social{justify-content:flex-start;margin-left:-11px}
+  .lp-foot{grid-column:1/-1}
+  .lp-scene{height:34%}
+}
+@media(prefers-reduced-motion:reduce){.lp-links a,.lp-doors a{transition:none}}

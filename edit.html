@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links page editor</title>
+<meta name="claude:search" content="An editor for a set of connected links pages, like Linktree: a main page with arched doorways to the others. Pick a page, then change the name, bio, photo, links, social icons, colours, scenery, font and button shape, and watch a live phone or desktop preview. Copy the finished settings to publish the page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#fff,#15171c);--tx:light-dark(#14171d,#f1f2f5);--dim:light-dark(#565d69,#a9afbb);--line:light-dark(#d5d9e0,#383d48);--soft:light-dark(#f1f3f6,#20242c);--act:light-dark(#1746d1,#9db6ff);--on-act:light-dark(#fff,#0c1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:clip}
+[hidden]{display:none!important}
+body{background:var(--pg);color:var(--tx);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar h1{font-size:19px;margin:0 auto 0 0}
+.app{display:grid;grid-template:minmax(0,1fr)/minmax(0,440px) minmax(0,1fr)}
+.panel{overflow-y:auto;padding:4px 16px 40px}
+.stage{background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px 16px;overflow:hidden}
+.view{flex:1;width:100%;display:grid;place-items:center;overflow:hidden}
+.box{overflow:hidden;border-radius:22px;border:6px solid #14171d;box-sizing:content-box}
+.scr{overflow-y:auto;transform-origin:0 0}
+.scr>div{min-height:100%}
+button,.file{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--pg);color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--act);color:var(--on-act);border-color:var(--act)}
+button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid var(--act);outline-offset:2px}
+.panel h2{font-size:21px;margin:28px 0 10px}
+.panel label{display:block;font-weight:600;margin-bottom:12px}
+.panel p{margin:0 0 12px;color:var(--dim);font-size:15px}
+input:not([type]),textarea,select{display:block;width:100%;margin-top:4px;font:inherit;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pg);color:var(--tx)}
+textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.item .row{margin:0}
+.panel label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 8px 0 0}
+.ck input{width:20px;height:20px;accent-color:var(--act)}
+.sq{width:44px;padding:0}
+.bad{color:light-dark(#b3142e,#ff9aa8);font-size:14px;font-weight:400;display:block;margin-top:4px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.themes button{flex-direction:column;gap:6px;padding:6px;font-size:14px}
+.themes i{display:flex;align-items:end;width:100%;height:56px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.themes b{flex:1}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+input[type=color]{display:block;width:100%;height:44px;margin-top:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--pg);cursor:pointer}
+.file{position:relative}.file input{position:absolute;opacity:0;width:1px;height:1px}
+.only-s{display:none}
+dialog{width:min(600px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--pg);color:var(--tx);padding:22px}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 8px;font-size:23px}dialog ol{padding-left:22px}
+dialog textarea{height:150px;font:13px/1.45 ui-monospace,monospace;margin-bottom:14px}
+@media(max-width:780px){
+  .bar h1{width:100%}.bar{gap:6px}.bar button{padding:8px 11px}
+  .only-s{display:inline-flex}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .app .stage,.app.pre .panel{display:none}.app.pre .stage{display:flex}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Links page editor</h1>
+  <button id="flip" class="only-s" type="button">Preview</button>
+  <button id="undo" type="button">Undo</button>
+  <button id="redo" type="button">Redo</button>
+  <button id="save" class="main" type="button">Save pages</button>
+</header>
+<div class="app" id="app">
+  <section class="panel" id="panel" aria-label="Settings"></section>
+  <section class="stage" aria-label="Preview">
+    <div class="row" style="margin:0"><button id="phone" type="button" aria-pressed="true">Phone</button><button id="desk" type="button" aria-pressed="false">Desktop</button></div>
+    <div class="view" id="view"><div class="box" id="box"><div class="scr" id="scr"><div id="page"></div></div></div></div>
+  </section>
+</div>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">Save pages</h2>
+  <p>These are the settings for all your pages. To put them on your site:</p>
+  <ol><li>Copy the settings<span id="ordl">, or download them as a file</span>.</li><li>Replace everything in <strong>config.js</strong> with them.</li></ol>
+  <p>You can also paste them to Claude and ask for your pages to be updated.</p>
+  <textarea id="out" readonly aria-label="Page settings"></textarea>
+  <div class="row" style="margin:0"><button id="copy" class="main" type="button">Copy settings</button><button id="down" type="button">Download config.js</button><button id="shut" type="button">Close</button></div>
+</dialog>
+<script src="icons.js"></script>
+<script src="config.js"></script>
+<script src="page.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = 'links-pages-draft';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const base = JSON.stringify(window.LINK_PAGES);
+const THEMES = {
+  Woods: ['woods', '#002823', '#006758', '#004C41', '#00A28A'],
+  Easel: ['paint', '#001429', '#003366', '#00264D', '#0051A4'],
+  Moss: ['moss', '#29001B', '#660043', '#4D0032', '#FF00A8'],
+  Sylvan: ['music', '#1B0028', '#430066', '#32004D', '#6D00A3'],
+  Alpine: ['hills', '#7cc8ee', '#0f5a43', '#ffffff', '#ffe45c'],
+  Seaside: ['sea', '#ffc2b0', '#0b5e7d', '#0b4a63', '#ff6a4a'],
+  Midnight: ['city', '#2a2168', '#0d0830', '#e9d8ff', '#fff0b8'],
+  Blossom: ['hills', '#f9b9d0', '#8a1c4a', '#8a1c4a', '#fff3f7'],
+  Lemon: ['none', '#ffe14a', '#1a1a1a', '#1a1a1a', '#ff5fa2']
+};
+const COLORS = { bg: 'Background', land: 'Scenery colour', button: 'Buttons', accent: 'Name and highlight' };
+const SCENE = { woods: 'Woods', paint: 'Brushstrokes', moss: 'Mushrooms', music: 'Sound bars', hills: 'Mountains', sea: 'Sea', city: 'City', none: 'Plain colour' }, SHAPE = { round: 'Rounded', pill: 'Pill', square: 'Square' };
+let A = JSON.parse(base), cur = 'index', S = A.index, past = [], next = [], last = 0, wide = false;
+
+function boot(d) {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (d?.A) ({ A, cur, past, next, wide } = d);
+  else if (saved?.A) { if (saved.base === base) A = saved.A; else past = [JSON.stringify({ A: saved.A, cur })]; }
+  S = A[cur];
+  size(); panel(); paint();
+}
+function store() { try { localStorage.setItem(KEY, JSON.stringify({ base, A })); } catch {} }
+function mark(typing) {           // remember the state before a change; a burst of typing is one step
+  const now = Date.now();
+  if (!typing || now - last > 900) { past.push(JSON.stringify({ A, cur })); if (past.length > 60) past.shift(); }
+  last = typing ? now : 0; next = [];
+}
+function paint() {
+  LinkPage.render($('page'), A, cur);
+  $('undo').disabled = !past.length; $('redo').disabled = !next.length;
+  $('phone').setAttribute('aria-pressed', !wide); $('desk').setAttribute('aria-pressed', wide);
+}
+function change(fn, redraw = true) { mark(!redraw); fn(); store(); if (redraw) panel(); paint(); }
+function step(from, to) { if (!from.length) return; to.push(JSON.stringify({ A, cur })); ({ A, cur } = JSON.parse(from.pop())); S = A[cur]; last = 0; store(); panel(); paint(); }
+
+const warn = u => u && !LinkPage.url(u) ? 'This address doesn’t look right, so it’s hidden for now.' : '';
+const field = (id, path, label, v, ph = '') => `<label for="${id}">${label}<input id="${id}" data-p="${path}" value="${esc(v)}" placeholder="${ph}" autocomplete="off">${/url|socials/.test(path) ? `<span class="bad">${warn(v)}</span>` : ''}</label>`;
+const pick = (id, key, label, opts) => `<label for="${id}">${label}<select id="${id}" data-p="look.${key}">${Object.entries(opts).map(([k, v]) => `<option value="${k}"${S.look[key] === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`;
+const tools = (l, i, n) => `<button class="sq" id="${l}-up-${i}" data-a="up" data-l="${l}" data-i="${i}" aria-label="Move up"${i ? '' : ' disabled'}>↑</button><button class="sq" id="${l}-dn-${i}" data-a="dn" data-l="${l}" data-i="${i}" aria-label="Move down"${i < n - 1 ? '' : ' disabled'}>↓</button><button data-a="rm" data-l="${l}" data-i="${i}">Remove</button>`;
+function go(p) { cur = p; S = A[p]; last = 0; panel(); paint(); $('panel').scrollTop = 0; $('scr').scrollTop = 0; }
+function panel() {
+  const top = $('panel').scrollTop, focus = document.activeElement?.id;
+  $('panel').innerHTML = `
+  <label for="which" style="margin-top:16px">Page<select id="which">${Object.entries(A).map(([k, p]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(p.name)}${k === 'index' ? ' (main page)' : ''}</option>`).join('')}</select></label>
+  ${cur === 'index' ? '<p>The doorways take their names and colours from your other pages. Choose a page above to change its doorway.</p>' : ''}
+  <h2>Look</h2>
+  <div class="themes">${Object.entries(THEMES).map(([n, t]) => `<button data-a="theme" data-n="${n}"><i style="background:${t[1]}"><b style="background:${t[0] === 'none' ? t[1] : t[2]};height:18px"></b><b style="background:${t[3]};height:30px"></b><b style="background:${t[4]};height:42px"></b></i>${n}</button>`).join('')}</div>
+  <div class="cols">${Object.entries(COLORS).map(([k, l]) => `<label for="c-${k}">${l}<input type="color" id="c-${k}" data-p="look.${k}" value="${esc(S.look[k])}"></label>`).join('')}</div>
+  <div class="cols">${pick('scene', 'scene', 'Scenery', SCENE)}${pick('shape', 'shape', 'Button shape', SHAPE)}</div>
+  <div class="cols">${pick('nameFont', 'nameFont', 'Name font', Object.fromEntries(LinkPage.NAME_FONTS.map(f => [f, f])))}${pick('font', 'font', 'Text font', Object.fromEntries(LinkPage.FONTS.map(f => [f, f])))}</div>
+  <h2>Profile</h2>
+  ${field('name', 'name', 'Name', S.name)}
+  <label for="bio">Bio<textarea id="bio" data-p="bio" rows="3">${esc(S.bio)}</textarea></label>
+  <div class="row"><label class="file" style="margin:0">${S.photo ? 'Change photo' : 'Add a photo'}<input type="file" id="photo" accept="image/*"></label>${S.photo ? '<button data-a="nophoto">Remove photo</button>' : ''}<span id="perr" class="bad" role="status"></span></div>
+  <h2>Links</h2>
+  ${S.links.map((l, i) => `<div class="item">${field(`t${i}`, `links.${i}.title`, 'Title', l.title)}${field(`u${i}`, `links.${i}.url`, 'Address', l.url, 'yoursite.com')}${field(`n${i}`, `links.${i}.note`, 'Small note (optional)', l.note)}
+    <div class="row"><label class="ck"><input type="checkbox" id="o${i}" data-p="links.${i}.on"${l.on !== false ? ' checked' : ''}>Show</label><label class="ck"><input type="checkbox" id="h${i}" data-p="links.${i}.highlight"${l.highlight ? ' checked' : ''}>Highlight</label></div><div class="row">${tools('links', i, S.links.length)}</div></div>`).join('')}
+  <button data-a="add" data-l="links">Add a link</button>
+  <h2>Social icons</h2>
+  <p>Paste a profile address, email or phone number. The icon is chosen for you.</p>
+  ${S.socials.map((u, i) => `<div class="item">${field(`s${i}`, `socials.${i}`, 'Address', u)}<div class="row">${tools('socials', i, S.socials.length)}</div></div>`).join('')}
+  <button data-a="add" data-l="socials">Add an icon</button>
+  <h2>Start again</h2>
+  <p>Go back to the last saved version of every page. Undo brings your changes back.</p>
+  <button data-a="reset">Discard my changes</button>`;
+  $('panel').scrollTop = top;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function set(path, v) { const k = path.split('.'), e = k.pop(); k.reduce((o, x) => o[x], S)[e] = v; }
+
+$('panel').addEventListener('input', e => {
+  const t = e.target, p = t.dataset.p;
+  if (!p) return;
+  change(() => set(p, t.type === 'checkbox' ? t.checked : t.value), false);
+  const b = t.parentElement.querySelector('.bad'); if (b) b.textContent = warn(t.value);
+});
+$('panel').addEventListener('change', e => {
+  if (e.target.id === 'which') return go(e.target.value);
+  const f = e.target.id === 'photo' && e.target.files[0];
+  if (!f) return;
+  const img = new Image(), src = URL.createObjectURL(f);
+  img.onload = () => {            // crop to a square and shrink, so the page stays fast
+    const c = document.createElement('canvas'), m = Math.min(img.width, img.height); c.width = c.height = 320;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 320, 320);
+    x.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 320, 320);
+    URL.revokeObjectURL(src); change(() => S.photo = c.toDataURL('image/jpeg', .85));
+  };
+  img.onerror = () => { URL.revokeObjectURL(src); $('perr').textContent = 'That file couldn’t be opened. Try a JPG or PNG.'; };
+  img.src = src;
+});
+$('panel').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b) return;
+  const { a, l, n } = b.dataset, i = +b.dataset.i, to = a === 'up' ? i - 1 : i + 1;
+  change(() => {
+    if (a === 'theme') { const [scene, bg, land, button, accent] = THEMES[n]; Object.assign(S.look, { scene, bg, land, button, accent }); }
+    if (a === 'nophoto') S.photo = '';
+    if (a === 'reset') { A = JSON.parse(base); S = A[cur]; }
+    if (a === 'rm') S[l].splice(i, 1);
+    if (a === 'up' || a === 'dn') S[l].splice(to, 0, S[l].splice(i, 1)[0]);
+    if (a === 'add') S[l].push(l === 'links' ? { title: '', url: '', note: '', highlight: false, on: true } : '');
+  });
+  if (a === 'add') { const x = $((l === 'links' ? 't' : 's') + (S[l].length - 1)); x.focus(); x.scrollIntoView({ block: 'center' }); }
+  if (a === 'up' || a === 'dn') { const x = $(`${l}-${a}-${to}`), y = $(`${l}-${a === 'up' ? 'dn' : 'up'}-${to}`); (x.disabled ? y : x).focus(); (x.disabled ? y : x).scrollIntoView({ block: 'nearest' }); }
+});
+$('undo').onclick = () => step(past, next);
+$('redo').onclick = () => step(next, past);
+$('flip').onclick = () => { $('flip').textContent = $('app').classList.toggle('pre') ? 'Edit' : 'Preview'; size(); };
+$('phone').onclick = () => { wide = false; size(); paint(); };
+$('desk').onclick = () => { wide = true; size(); paint(); };
+function size() {
+  const v = $('view'), [w, h] = wide ? [1200, 760] : [390, 800], k = Math.min(1, (v.clientWidth - 14) / w, (v.clientHeight - 14) / h);
+  if (k <= 0) return;
+  Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' });
+  Object.assign($('scr').style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` });
+  $('page').style.minHeight = h + 'px';
+}
+$('page').addEventListener('click', e => { const a = e.target.closest('[data-page]'); if (a) { e.preventDefault(); go(a.dataset.page); } });
+const ro = new ResizeObserver(size); ro.observe($('view'));
+
+const file = () => `// Your links pages. Open edit.html to change them visually.\nwindow.LINK_PAGES = ${JSON.stringify(A, null, 2)};\n`;
+const framed = window.self !== window.top;   // a hosted preview can't start downloads
+$('down').hidden = $('ordl').hidden = framed;
+$('save').onclick = () => { $('out').value = file(); $('copy').textContent = 'Copy settings'; $('dlg').showModal(); };
+$('shut').onclick = () => $('dlg').close();
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(file()); $('copy').textContent = 'Copied'; }
+  catch { $('out').select(); $('copy').textContent = 'Press Ctrl or Cmd + C'; }
+};
+$('down').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([file()], { type: 'text/javascript' })); a.download = 'config.js'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ A, cur, past: past.slice(-10), next: next.slice(-10), wide }));
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>

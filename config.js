@@ -1,0 +1,124 @@
+// Everything on your four pages lives here. Edit it by hand, or open edit.html,
+// make changes visually, and replace this file with the one it gives you.
+// Each page is named after its file: "mossy-den" is mossy-den.html, "index" is the main page.
+window.LINK_PAGES = {
+  "index": {
+    "name": "Kai's Neck of the Woods",
+    "bio": "Currently in the desert but my soul is a lush forest.",
+    "photo": "img/kais-neck-of-the-woods.webp",
+    "links": [],
+    "socials": [
+      "https://www.youtube.com/@KaisNeckoftheWoods",
+      "https://www.instagram.com/KaisNeckoftheWoods",
+      "https://www.tiktok.com/@kaisneckofthewoods",
+      "https://www.facebook.com/KaisNeckoftheWoods",
+      "https://www.pinterest.com/KaisNeckoftheWoods"
+    ],
+    "look": {
+      "scene": "woods",
+      "bg": "#002823",
+      "land": "#006758",
+      "button": "#004C41",
+      "accent": "#00A28A",
+      "shape": "round",
+      "font": "Lato",
+      "nameFont": "Pinyon Script"
+    }
+  },
+  "eclectic-easel": {
+    "name": "Eclectic Easel",
+    "bio": "Art, iPad timelapses, recreated old drawings and craft projects.",
+    "photo": "img/eclectic-easel.webp",
+    "links": [
+      {
+        "title": "Watch on YouTube",
+        "url": "https://www.youtube.com/@kaiseclecticeasel",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Instagram",
+        "url": "https://www.instagram.com/kaiseclecticeasel",
+        "note": "",
+        "highlight": false,
+        "on": true
+      }
+    ],
+    "socials": [],
+    "look": {
+      "scene": "paint",
+      "bg": "#001429",
+      "land": "#003366",
+      "button": "#00264D",
+      "accent": "#0051A4",
+      "shape": "round",
+      "font": "Lato",
+      "nameFont": "Pinyon Script"
+    }
+  },
+  "mossy-den": {
+    "name": "Mossy Den",
+    "bio": "Gaming, funny videos and behind the scenes. Less refined and more random!",
+    "photo": "img/mossy-den.webp",
+    "links": [
+      {
+        "title": "Watch on YouTube",
+        "url": "https://www.youtube.com/@kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Instagram",
+        "url": "https://www.instagram.com/kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
+      }
+    ],
+    "socials": [],
+    "look": {
+      "scene": "moss",
+      "bg": "#29001B",
+      "land": "#660043",
+      "button": "#4D0032",
+      "accent": "#FF00A8",
+      "shape": "round",
+      "font": "Lato",
+      "nameFont": "Pinyon Script"
+    }
+  },
+  "sylvan-studio": {
+    "name": "Sylvan Studio",
+    "bio": "Music: covers, originals and the songwriting process.",
+    "photo": "img/sylvan-studio.webp",
+    "links": [
+      {
+        "title": "Watch on YouTube",
+        "url": "https://www.youtube.com/@kaissylvanstudio",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Instagram",
+        "url": "https://www.instagram.com/KaisSylvanStudio",
+        "note": "",
+        "highlight": false,
+        "on": true
+      }
+    ],
+    "socials": [],
+    "look": {
+      "scene": "music",
+      "bg": "#1B0028",
+      "land": "#430066",
+      "button": "#32004D",
+      "accent": "#6D00A3",
+      "shape": "round",
+      "font": "Lato",
+      "nameFont": "Pinyon Script"
+    }
+  }
+};

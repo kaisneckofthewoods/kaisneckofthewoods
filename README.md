@@ -1,1 +1,26 @@
-# kaisneckofthewoods
+# Kai's Neck of the Woods
+
+Connected links pages, in the style of Linktree. Plain HTML, CSS and JavaScript, with nothing to install.
+
+- `index.html`: Kai's Neck of the Woods, the main page, with a doorway to each other page
+- `eclectic-easel.html`, `mossy-den.html`, `sylvan-studio.html`: the brand pages
+- `edit.html`: a visual editor for all of them, with a live phone and desktop preview
+- `config.js`: names, links, colours and photos for every page
+
+## Change your pages
+
+1. Open `edit.html` in a browser, pick a page and make your changes.
+2. Choose **Save pages** and download the new `config.js`.
+3. Replace the old `config.js` with it.
+
+Drafts are kept in the browser you edit in until you replace `config.js`.
+
+Each page's `.html` file also holds the title and description that apps show when someone shares its link. Edit those by hand.
+
+## Put it online
+
+Any static host works. With GitHub Pages: open the repository's **Settings > Pages**, choose **Deploy from a branch**, then pick the branch and the `/ (root)` folder.
+
+The editor can be online too: visitors can open it, but it can't change your pages.
+
+Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
