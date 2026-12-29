@@ -12,6 +12,7 @@ window.LINK_PAGES = {
       "https://www.instagram.com/KaisNeckoftheWoods",
       "https://www.tiktok.com/@kaisneckofthewoods",
       "https://www.facebook.com/profile.php?id=61578764403995",
+      "https://www.threads.com/@kaisneckofthewoods",
       "https://www.pinterest.com/KaisNeckoftheWoods"
     ],
     "look": {
@@ -54,6 +55,13 @@ window.LINK_PAGES = {
       {
         "title": "Follow on Facebook",
         "url": "https://www.facebook.com/profile.php?id=61579625324783",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Threads",
+        "url": "https://www.threads.com/@kaiseclecticeasel",
         "note": "",
         "highlight": false,
         "on": true
@@ -103,6 +111,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on Threads",
+        "url": "https://www.threads.com/@kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
@@ -146,6 +161,13 @@ window.LINK_PAGES = {
       {
         "title": "Follow on Facebook",
         "url": "https://www.facebook.com/kaissylvanstudio",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Threads",
+        "url": "https://www.threads.com/@kaissylvanstudio",
         "note": "",
         "highlight": false,
         "on": true
