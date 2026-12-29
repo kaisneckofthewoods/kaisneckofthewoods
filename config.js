@@ -43,6 +43,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on TikTok",
+        "url": "https://www.tiktok.com/@kaiseclecticeasel",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
@@ -111,6 +118,13 @@ window.LINK_PAGES = {
       {
         "title": "Follow on Instagram",
         "url": "https://www.instagram.com/KaisSylvanStudio",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on TikTok",
+        "url": "https://www.tiktok.com/@kaissylvanstudio",
         "note": "",
         "highlight": false,
         "on": true
