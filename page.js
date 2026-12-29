@@ -1,4 +1,9 @@
 // Draws the links page from the settings in config.js. Used by index.html and edit.html.
+// GitHub Pages serves mossy-den.html at /mossy-den too, so show the short address.
+if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+
 window.LinkPage = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c) ? c : d;
@@ -147,9 +152,9 @@ window.LinkPage = (() => {
     }).join('');
     const doors = !home ? '' : Object.keys(pages).filter(p => p !== 'index').map(p => {
       const d = pages[p], q = d.look || {}, b = hex(q.bg, '#222222'), t = hex(q.land, '#444444'), a = hex(q.accent, '#cccccc');
-      return `<li><a href="${esc(p)}.html" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${on(b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
+      return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${on(b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
     }).join('');
-    const back = home ? '' : `<a class="lp-back" href="index.html" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
+    const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
     el.innerHTML = `${scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
       <div class="lp-in">${back}<header class="lp-who">${photo}<h1>${esc(c.name)}</h1>${c.bio ? `<p class="lp-bio">${esc(c.bio)}</p>` : ''}${socials ? `<nav class="lp-social" aria-label="Social profiles">${socials}</nav>` : ''}</header>
       ${doors ? `<ul class="lp-doors">${doors}</ul>` : ''}${links ? `<ul class="lp-links">${links}</ul>` : ''}<footer class="lp-foot"><button type="button">Share this page</button></footer></div>`;
