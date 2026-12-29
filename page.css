@@ -19,7 +19,9 @@
 .lp-doors b{margin-block:auto;font:400 62px/1 var(--name-font),cursive;color:var(--d4)}
 .lp-doors span{font-size:15px}
 .lp.bio-font :is(.lp-bio,.lp-doors span){font-family:var(--bio-font),serif;font-style:italic}
-.lp.bio-font .lp-doors span{font-size:19px;line-height:1.1;font-weight:700;width:min-content}
+.lp.bio-font .lp-doors a{padding-inline:2px}
+.lp.bio-font .lp-doors img{width:calc(100% - 12px)}
+.lp.bio-font .lp-doors span{font-size:min(19px,4.5cqi);line-height:1.1;font-weight:700;white-space:nowrap}
 .lp-bio{margin:0;max-width:42ch;white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
 .lp.bio-font .lp-bio{font-size:22px;line-height:1.3;font-weight:500}
 .lp-social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
@@ -56,7 +58,9 @@
   .home .lp-links{width:100%;max-width:560px;margin:0 auto}
   .lp-bio{font-size:18px}
   .lp.bio-font .lp-bio{font-size:25px}
-  .home.bio-font .lp-doors span{font-size:26px;width:auto}
+  .home.bio-font .lp-doors a{padding-inline:16px}
+  .home.bio-font .lp-doors img{width:100%}
+  .home.bio-font .lp-doors span{font-size:26px}
   .lp-foot{grid-column:1/-1}
   .lp-scene{height:34%}
 }
