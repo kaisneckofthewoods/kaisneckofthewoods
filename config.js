@@ -11,7 +11,7 @@ window.LINK_PAGES = {
       "https://www.youtube.com/@KaisNeckoftheWoods",
       "https://www.instagram.com/KaisNeckoftheWoods",
       "https://www.tiktok.com/@kaisneckofthewoods",
-      "https://www.facebook.com/KaisNeckoftheWoods",
+      "https://www.facebook.com/profile.php?id=61578764403995",
       "https://www.pinterest.com/KaisNeckoftheWoods"
     ],
     "look": {
