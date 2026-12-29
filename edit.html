@@ -102,7 +102,7 @@ const THEMES = {
   Blossom: ['hills', '#f9b9d0', '#8a1c4a', '#8a1c4a', '#fff3f7'],
   Lemon: ['none', '#ffe14a', '#1a1a1a', '#1a1a1a', '#ff5fa2']
 };
-const COLORS = { bg: 'Background', land: 'Scenery colour', button: 'Buttons', accent: 'Name and highlight' };
+const COLORS = { bg: 'Background', land: 'Scenery colour', button: 'Buttons', accent: 'Name and highlight', text: 'Text' };
 const SCENE = { woods: 'Woods', paint: 'Brushstrokes', moss: 'Mushrooms', music: 'Sound bars', hills: 'Mountains', sea: 'Sea', city: 'City', none: 'Plain colour' }, SHAPE = { round: 'Rounded', pill: 'Pill', square: 'Square' };
 let A = JSON.parse(base), cur = 'index', S = A.index, past = [], next = [], last = 0, wide = false;
 
@@ -140,9 +140,9 @@ function panel() {
   ${cur === 'index' ? '<p>The doorways take their names and colours from your other pages. Choose a page above to change its doorway.</p>' : ''}
   <h2>Look</h2>
   <div class="themes">${Object.entries(THEMES).map(([n, t]) => `<button data-a="theme" data-n="${n}"><i style="background:${t[1]}"><b style="background:${t[0] === 'none' ? t[1] : t[2]};height:18px"></b><b style="background:${t[3]};height:30px"></b><b style="background:${t[4]};height:42px"></b></i>${n}</button>`).join('')}</div>
-  <div class="cols">${Object.entries(COLORS).map(([k, l]) => `<label for="c-${k}">${l}<input type="color" id="c-${k}" data-p="look.${k}" value="${esc(S.look[k])}"></label>`).join('')}</div>
+  <div class="cols">${Object.entries(COLORS).map(([k, l]) => `<label for="c-${k}">${l}<input type="color" id="c-${k}" data-p="look.${k}" value="${esc(S.look[k] || '#ffffff')}"></label>`).join('')}</div>
   <div class="cols">${pick('scene', 'scene', 'Scenery', SCENE)}${pick('shape', 'shape', 'Button shape', SHAPE)}</div>
-  <div class="cols">${pick('nameFont', 'nameFont', 'Name font', Object.fromEntries(LinkPage.NAME_FONTS.map(f => [f, f])))}${pick('font', 'font', 'Text font', Object.fromEntries(LinkPage.FONTS.map(f => [f, f])))}</div>
+  <div class="cols">${pick('nameFont', 'nameFont', 'Name font', Object.fromEntries(LinkPage.NAME_FONTS.map(f => [f, f])))}${pick('font', 'font', 'Text font', Object.fromEntries(LinkPage.FONTS.map(f => [f, f])))}${pick('bioFont', 'bioFont', 'Description font', { '': 'Same as text', ...Object.fromEntries(LinkPage.BIO_FONTS.map(f => [f, f])) })}</div>
   <h2>Profile</h2>
   ${field('name', 'name', 'Name', S.name)}
   <label for="bio">Bio<textarea id="bio" data-p="bio" rows="3">${esc(S.bio)}</textarea></label>

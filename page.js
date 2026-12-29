@@ -10,7 +10,8 @@ window.LinkPage = (() => {
 
   const FONTS = ['Lato', 'Outfit', 'Fredoka', 'Figtree', 'Space Grotesk', 'Fraunces', 'Playfair Display'];
   const NAME_FONTS = ['Pinyon Script', ...FONTS];
-  const WEIGHTS = { 'Pinyon Script': '', Lato: ':wght@400;700' };
+  const BIO_FONTS = ['Cormorant Garamond'];
+  const WEIGHTS = { 'Pinyon Script': '', 'Cormorant Garamond': ':ital,wght@1,500;1,700', Lato: ':wght@400;700' };
   const SHAPES = { round: '18px', pill: '42px', square: '0px' };
   const OWN = {
     mail: 'M2 5h20v14H2zm2 3.2V17h16V8.200l-8 5.300zM5.200 7l6.800 4.500L18.800 7z',
@@ -52,6 +53,9 @@ window.LinkPage = (() => {
     return .2126 * r + .7152 * g + .0722 * b;
   }
   const on = c => lum(c) > .19 ? '#10151c' : '#ffffff';
+  const contrast = (a, b) => { const [l, m] = [lum(a), lum(b)]; return (Math.max(l, m) + .05) / (Math.min(l, m) + .05); };
+  // The chosen text colour, unless it would be hard to read on the given colour.
+  const inkOn = (text, c) => text && contrast(text, c) >= 4.5 ? text : on(c);
   // The same colour, moved towards black or white only as far as it takes to read on the background.
   function readable(c, bg) {
     const to = rgb(on(bg)), from = rgb(c), b = lum(bg);
@@ -132,12 +136,13 @@ window.LinkPage = (() => {
     const c = pages[key], home = key === 'index';
     const k = c.look || {}, f = FONTS.includes(k.font) ? k.font : FONTS[0];
     const nf = NAME_FONTS.includes(k.nameFont) ? k.nameFont : f, script = nf === 'Pinyon Script';
-    font(f); font(nf);
+    const bf = BIO_FONTS.includes(k.bioFont) ? k.bioFont : '', text = hex(k.text, '');
+    font(f); font(nf); if (bf) font(bf);
     const bg = hex(k.bg, '#7cc8ee'), land = hex(k.land, '#0f5a43'), button = hex(k.button, '#ffffff'), accent = hex(k.accent, '#ffe45c');
     const scene = Object.hasOwn(SCENES, k.scene) ? k.scene : 'none';
     const ground = scene === 'none' ? bg : land;
-    const vars = { bg, land, button, accent, ground, ink: on(bg), title: readable(accent, bg), 'name-font': `"${nf}"`, 'on-button': on(button), 'on-accent': on(accent), 'on-ground': on(ground), r: SHAPES[k.shape] || SHAPES.round, font: `"${f}"` };
-    el.className = `lp${home ? ' home' : ''}${script ? ' script' : ''}`;
+    const vars = { bg, land, button, accent, ground, ink: inkOn(text, bg), title: readable(accent, bg), 'name-font': `"${nf}"`, 'on-button': inkOn(text, button), 'on-accent': on(accent), 'on-ground': inkOn(text, ground), r: SHAPES[k.shape] || SHAPES.round, font: `"${f}"`, 'bio-font': `"${bf || f}"` };
+    el.className = `lp${home ? ' home' : ''}${script ? ' script' : ''}${bf ? ' bio-font' : ''}`;
     for (const v in vars) el.style.setProperty('--' + v, vars[v]);
     const initials = String(c.name || '').trim().split(/\s+/).slice(0, script ? 1 : 2).map(w => [...w][0] || '').join('').toUpperCase();
     const photo = isImage(c.photo) ? `<img class="lp-photo" src="${esc(c.photo)}" alt="">` : `<div class="lp-photo" aria-hidden="true">${esc(initials)}</div>`;
@@ -152,7 +157,7 @@ window.LinkPage = (() => {
     }).join('');
     const doors = !home ? '' : Object.keys(pages).filter(p => p !== 'index').map(p => {
       const d = pages[p], q = d.look || {}, b = hex(q.bg, '#222222'), t = hex(q.land, '#444444'), a = hex(q.accent, '#cccccc');
-      return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${on(b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
+      return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${inkOn(hex(q.text, ''), b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
     }).join('');
     const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
     el.innerHTML = `${scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
@@ -168,5 +173,5 @@ window.LinkPage = (() => {
       setTimeout(() => b.textContent = 'Share this page', 2500);
     };
   }
-  return { render, url, FONTS, NAME_FONTS, SHAPES, SCENES: Object.keys(SCENES) };
+  return { render, url, FONTS, NAME_FONTS, BIO_FONTS, SHAPES, SCENES: Object.keys(SCENES) };
 })();
