@@ -24,7 +24,8 @@ window.LINK_PAGES = {
       "shape": "round",
       "font": "Lato",
       "nameFont": "Pinyon Script",
-      "bioFont": "Cormorant Garamond"
+      "bioFont": "Cormorant Garamond",
+      "text": "#EBD3A0"
     }
   },
   "eclectic-easel": {
@@ -78,7 +79,8 @@ window.LINK_PAGES = {
       "shape": "round",
       "font": "Lato",
       "nameFont": "Pinyon Script",
-      "bioFont": "Cormorant Garamond"
+      "bioFont": "Cormorant Garamond",
+      "text": "#EBD3A0"
     }
   },
   "mossy-den": {
@@ -132,7 +134,8 @@ window.LINK_PAGES = {
       "shape": "round",
       "font": "Lato",
       "nameFont": "Pinyon Script",
-      "bioFont": "Cormorant Garamond"
+      "bioFont": "Cormorant Garamond",
+      "text": "#EBD3A0"
     }
   },
   "sylvan-studio": {
@@ -186,7 +189,8 @@ window.LINK_PAGES = {
       "shape": "round",
       "font": "Lato",
       "nameFont": "Pinyon Script",
-      "bioFont": "Cormorant Garamond"
+      "bioFont": "Cormorant Garamond",
+      "text": "#EBD3A0"
     }
   }
 };
