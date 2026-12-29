@@ -142,6 +142,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on Facebook",
+        "url": "https://www.facebook.com/kaissylvanstudio",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
