@@ -50,6 +50,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on Facebook",
+        "url": "https://www.facebook.com/profile.php?id=61579625324783",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
@@ -86,6 +93,13 @@ window.LINK_PAGES = {
       {
         "title": "Follow on TikTok",
         "url": "https://www.tiktok.com/@kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Facebook",
+        "url": "https://www.facebook.com/KaisMossyDen",
         "note": "",
         "highlight": false,
         "on": true
