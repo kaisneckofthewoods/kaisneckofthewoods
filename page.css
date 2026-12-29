@@ -33,7 +33,8 @@
 .lp-foot button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:var(--r);background:var(--ground);color:var(--on-ground);cursor:pointer}
 @container (min-width:820px){
   .lp-in{max-width:1080px;padding:88px 40px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;column-gap:72px}
-  .lp-who{text-align:left;align-items:flex-start;gap:16px}
+  .lp-who{gap:16px}
+  .lp:not(.home) :is(.lp-who,.lp-links){align-self:center}
   .lp-photo{width:136px;height:136px;font-size:52px}
   .lp h1{font-size:52px}
   .lp.script h1{font-size:76px}
@@ -41,10 +42,8 @@
   .lp img.lp-photo{width:200px;height:200px}
   .home img.lp-photo{width:168px;height:168px}
   .lp-back{grid-column:1/-1;margin:-48px 0 24px}
-  .lp:not(.home) .lp-in{grid-template-rows:auto 1fr auto}
+  .lp:not(.home) .lp-in{grid-template-rows:auto auto 1fr}
   .home .lp-in{display:flex;max-width:860px;padding-top:56px;gap:30px}
-  .home .lp-who{align-items:center;text-align:center}
-  .home .lp-social{justify-content:center;margin:0}
   .home .lp-doors{gap:36px}
   .home .lp-doors a{min-height:290px;padding:22px 16px 24px}
   .home .lp-doors b{font-size:104px}
@@ -52,7 +51,6 @@
   .home .lp-doors span{font-size:19px}
   .home .lp-links{width:100%;max-width:560px;margin:0 auto}
   .lp-bio{font-size:18px}
-  .lp-social{justify-content:flex-start;margin-left:-11px}
   .lp-foot{grid-column:1/-1}
   .lp-scene{height:34%}
 }
