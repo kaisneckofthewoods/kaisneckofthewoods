@@ -24,6 +24,8 @@
 .lp.bio-font .lp-doors span{font-size:min(19px,4.5cqi);line-height:1.1;font-weight:700;white-space:nowrap}
 .lp-bio{margin:0;max-width:42ch;white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
 .lp.bio-font .lp-bio{font-size:22px;line-height:1.3;font-weight:500}
+.lp-about{margin:0;max-width:44ch;font-size:15px;line-height:1.45;text-wrap:balance}
+.lp-tag{margin:0;grid-column:1/-1;text-align:center;font:400 34px/1.2 var(--name-font),cursive}
 .lp-social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .lp-social a{width:44px;height:44px;display:grid;place-items:center;color:var(--title);border-radius:50%}
 .lp svg.i{width:22px;height:22px;flex:none;fill:currentColor}
@@ -61,6 +63,8 @@
   .home.bio-font .lp-doors a{padding-inline:16px}
   .home.bio-font .lp-doors img{width:100%}
   .home.bio-font .lp-doors span{font-size:26px}
+  .lp-about{font-size:17px}
+  .lp-tag{font-size:46px}
   .lp-foot{grid-column:1/-1}
   .lp-scene{height:34%}
 }

@@ -5,6 +5,8 @@ window.LINK_PAGES = {
   "index": {
     "name": "Kai's Neck of the Woods",
     "bio": "Currently in the desert but my soul is a lush forest.",
+    "about": "Tranquil nature shots and cinematics",
+    "tagline": "Stay a while.",
     "photo": "img/kais-neck-of-the-woods.webp",
     "links": [],
     "socials": [
