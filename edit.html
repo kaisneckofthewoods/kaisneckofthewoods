@@ -146,6 +146,8 @@ function panel() {
   <h2>Profile</h2>
   ${field('name', 'name', 'Name', S.name)}
   <label for="bio">Bio<textarea id="bio" data-p="bio" rows="3">${esc(S.bio)}</textarea></label>
+  ${field('about', 'about', 'What you make, under the bio', S.about)}
+  ${field('tagline', 'tagline', 'Closing line, near the bottom', S.tagline)}
   <div class="row"><label class="file" style="margin:0">${S.photo ? 'Change photo' : 'Add a photo'}<input type="file" id="photo" accept="image/*"></label>${S.photo ? '<button data-a="nophoto">Remove photo</button>' : ''}<span id="perr" class="bad" role="status"></span></div>
   <h2>Links</h2>
   ${S.links.map((l, i) => `<div class="item">${field(`t${i}`, `links.${i}.title`, 'Title', l.title)}${field(`u${i}`, `links.${i}.url`, 'Address', l.url, 'yoursite.com')}${field(`n${i}`, `links.${i}.note`, 'Small note (optional)', l.note)}
