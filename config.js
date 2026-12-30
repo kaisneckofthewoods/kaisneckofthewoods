@@ -72,6 +72,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on Snapchat",
+        "url": "https://www.snapchat.com/@kaiseclectic",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
@@ -128,6 +135,13 @@ window.LINK_PAGES = {
         "note": "",
         "highlight": false,
         "on": true
+      },
+      {
+        "title": "Follow on Snapchat",
+        "url": "https://www.snapchat.com/@kaismossyden",
+        "note": "",
+        "highlight": false,
+        "on": true
       }
     ],
     "socials": [],
@@ -181,6 +195,13 @@ window.LINK_PAGES = {
       {
         "title": "Follow on Threads",
         "url": "https://www.threads.com/@kaissylvanstudio",
+        "note": "",
+        "highlight": false,
+        "on": true
+      },
+      {
+        "title": "Follow on Snapchat",
+        "url": "https://www.snapchat.com/@kaisylvanstudio",
         "note": "",
         "highlight": false,
         "on": true
