@@ -16,6 +16,7 @@ window.LINK_PAGES = {
       "https://www.tiktok.com/@kaisneckofthewoods",
       "https://www.facebook.com/profile.php?id=61578764403995",
       "https://www.threads.com/@kaisneckofthewoods",
+      "https://www.snapchat.com/@kaisneckofwoods",
       "https://www.pinterest.com/KaisNeckoftheWoods"
     ],
     "look": {
