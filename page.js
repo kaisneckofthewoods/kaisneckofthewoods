@@ -15,7 +15,7 @@ window.LinkPage = (() => {
   const SHAPES = { round: '18px', pill: '42px', square: '0px' };
   const OWN = {
     mail: 'M2 5h20v14H2zm2 3.2V17h16V8.200l-8 5.300zM5.200 7l6.800 4.500L18.800 7z',
-    phone: 'M6.600 2 10 7.500 7.800 9.800a13 13 0 0 0 6.400 6.400l2.300-2.200L22 17.400 19.500 22C10 22 2 14 2 4.500z',
+    phone: 'M6.600 2 10 7.5 7.800 9.800a13 13 0 0 0 6.400 6.400l2.300-2.200L22 17.400 19.5 22C10 22 2 14 2 4.5z',
     link: 'M14 3h7v7h-2V6.400l-8.300 8.300-1.400-1.400L17.600 5H14zM4 5h6v2H5v12h12v-5h2v7H3V5z'
   };
   const HOSTS = { 'twitter.com': 'x', 'x.com': 'x', 'youtu.be': 'youtube', 'fb.com': 'facebook', 'wa.me': 'whatsapp', 'discord.gg': 'discord', 'bsky.app': 'bluesky', 'pin.it': 'pinterest', 'threads.net': 'threads', 'twitch.tv': 'twitch' };
@@ -120,6 +120,53 @@ window.LinkPage = (() => {
     }
   };
 
+  // The little world inside each doorway, chosen by that page's scenery, as [inside the arch, spilling out over the step].
+  // Inside is 200 wide with the step at y 500. The spill uses the same width, with the step at y 0.
+  const tint = p => `color-mix(in oklab,var(--d3) ${p}%,var(--d2))`, GLOW = 'var(--d6)', GOLD = '#ebd3a0';
+  const note = (x, y, s, n) => `<g class="drift d${n}"><g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="7" ry="5" transform="rotate(-20)"/><path d="M5-2V-30h2.5C8-22 18-22 15-10 14-16 9-17 7.5-17V-2z"/></g></g>`;
+  const shroom = (x, y, s, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s})"><path fill="${tint(45)}" d="M-13 2C-9-30-9-60-12-86H12C9-60 9-30 13 2z"/><path fill="var(--d3)" d="M-62-78C-58-134-26-156 0-156S58-134 62-78C40-68-40-68-62-78z"/><path fill="${GLOW}" fill-opacity=".5" d="M-50-94C-44-130-22-146-4-148-28-136-38-116-42-92z"/><path fill="var(--d2)" fill-opacity=".45" d="M-62-78C-40-68 40-68 62-78 40-84-40-84-62-78z"/><g fill="${GOLD}" fill-opacity=".85"><circle cx="-24" cy="-106" r="8"/><circle cx="10" cy="-130" r="6"/><circle cx="32" cy="-100" r="9"/></g></g>`;
+  const spores = list => list.map(([x, y, q], i) => `<circle class="drift d${i % 4}" cx="${x}" cy="${y}" r="${q}"/>`).join('');
+  const WORLDS = {
+    paint: () => [`<g fill="none" stroke-linecap="round" stroke-width="9">
+        <path stroke="${tint(55)}" d="M-10 60C40 20 90 90 210 40M-10 130C50 90 110 160 210 110"/><path stroke="${tint(85)}" d="M-10 95C50 55 100 125 210 75M-10 190C40 160 80 200 112 176"/>
+        <path stroke="${GLOW}" stroke-opacity=".55" stroke-width="5" d="M-10 162C50 124 100 186 210 146M-10 216C30 200 60 226 100 210"/>
+        <circle cx="146" cy="222" r="38" stroke="${tint(90)}" stroke-dasharray="34 17"/><circle cx="146" cy="222" r="26" stroke="${GLOW}" stroke-opacity=".7" stroke-width="5" stroke-dasharray="20 13"/></g><circle cx="146" cy="222" r="15" fill="${GOLD}"/>
+      <path fill="${tint(45)}" d="M0 318C40 280 80 300 110 312S170 290 200 306V500H0z"/><path fill="${tint(65)}" d="M0 352C50 318 90 334 118 338S180 326 200 344V500H0z"/>
+      <path fill="${GLOW}" d="M120 334C90 346 150 362 128 384S40 420 34 500H168C176 440 196 400 164 374 146 358 150 344 126 334z"/>
+      <path fill="var(--d3)" d="M122 335C104 346 156 362 138 386S66 430 62 500H100C104 440 150 420 154 386 156 362 128 348 125 335z"/>
+      <path fill="${GOLD}" d="M124 335C118 348 158 364 148 388S112 440 112 500H126C126 444 154 420 157 390 160 364 134 348 125 335z"/>
+      <path fill="${tint(30)}" d="M0 408C24 396 50 410 56 436S36 480 34 500H0zM200 398C182 402 176 430 178 452S170 484 168 500H200z"/>
+      <g stroke="${GOLD}" stroke-width="3.5" stroke-linecap="round"><path d="M34 334 22 402M46 334 60 402M40 330V394"/></g><rect x="17" y="336" width="47" height="38" rx="2" fill="${GOLD}"/><rect x="20" y="339" width="41" height="32" fill="var(--d2)"/><path fill="${GLOW}" d="M20 362C32 350 42 366 61 354V371H20z"/><circle cx="50" cy="348" r="4" fill="${GOLD}"/>`,
+      `<path fill="${GLOW}" d="M34.5-8H167.5C169 6 186 6 200 9 220 13 218 27 200 26 190 26 190 34 180 34S172 27 158 28C146 29 148 42 137 42S128 30 112 30 92 38 80 37 66 28 48 29 32 36 20 34 14 27 2 26C-18 24-16 11 4 9 20 7 33 6 34.5-8z"/>
+      <path fill="var(--d3)" d="M62.5-8H100C100 8 92 12 72 14S30 22 12 18 36 10 48 8 62 4 62.5-8z"/><path fill="${GOLD}" d="M112-8H126C127 8 142 12 160 13S196 16 194 20 160 22 142 19 112 10 112-8z"/>
+      <g fill="${GLOW}"><circle cx="-7" cy="-14" r="4"/><circle cx="208" cy="-22" r="5"/><circle cx="212" cy="-8" r="2.5"/></g><circle cx="-10" cy="-30" r="2.5" fill="${GOLD}"/>`],
+    moss: () => [`<circle cx="104" cy="300" r="82" fill="${GLOW}" fill-opacity=".16"/><circle cx="104" cy="300" r="54" fill="${GLOW}" fill-opacity=".2"/>
+      <g fill="none" stroke="${tint(38)}" stroke-width="4" stroke-linecap="round"><path d="M28-10C36 60 18 120 30 214M62-10C56 50 70 90 60 158M150-10C142 60 160 110 148 190M180-10C186 70 170 150 180 236"/></g><g fill="${tint(60)}">${[[30, 214], [24, 150], [60, 158], [64, 96], [148, 190], [152, 128], [180, 236], [177, 170]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="10"/>`).join('')}</g>
+      <path fill="${tint(22)}" d="M0 330C30 290 60 316 90 322S160 288 200 318V500H0z"/>${shroom(104, 366, .42)}${shroom(70, 374, .26)}
+      <path fill="${tint(34)}" d="M0 372C40 346 76 366 110 366S170 350 200 364V500H0z"/>${shroom(152, 446, .82)}${shroom(38, 440, .56)}
+      <path fill="${tint(20)}" d="M0 430C30 414 60 428 84 440S70 480 64 500H0zM200 424C170 420 142 434 130 452S140 484 142 500H200z"/>${shroom(96, 474, .2)}${shroom(112, 480, .28)}
+      <g fill="${GOLD}">${spores([[54, 270, 2.5], [120, 236, 2], [88, 210, 3], [168, 290, 2.5], [128, 400, 2], [24, 320, 2]])}</g>`,
+      `<g fill="${tint(36)}">${[[0, -4, 15], [-3, -26, 12], [2, -46, 10], [-2, -64, 9], [1, -82, 7], [-1, -97, 6], [1, -110, 4], [200, -4, 16], [203, -26, 11], [199, -42, 8], [201, -56, 6]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}"/>`).join('')}</g><g fill="${tint(62)}">${[[-4, -10, 7], [1, -34, 6], [-3, -56, 5], [2, -74, 4], [204, -12, 7], [199, -32, 5]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}"/>`).join('')}</g>
+      ${shroom(-2, -112, .15, -48)}${shroom(202, -128, .2, 44)}${shroom(203, -104, .13, 58)}
+      ${shroom(20, 14, .44, -5)}${shroom(182, 16, .56, 5)}
+      <path fill="${tint(36)}" d="M-14 14C-16-4-2-12 8-6 14-16 34-16 40-7 50-14 66-13 70-6 82-13 98-12 104-5 116-13 134-13 140-6 150-16 170-16 176-7 188-16 216-10 214 14 214 30 180 24 160 30S110 26 92 31 44 26 24 29-14 28-16 14z"/>
+      <path fill="${tint(62)}" d="M-8 10C-6 0 4 2 10 6 18-2 32 0 36 7 48 0 60 2 66 9 48 14 8 18-8 10zM112 10C120 2 132 2 138 8 150 0 166 0 172 7 186-2 206 2 206 10 186 18 136 16 112 10z"/>${shroom(46, 24, .2, -8)}${shroom(150, 26, .24, 6)}${shroom(94, 28, .14)}
+      <g fill="${GOLD}">${spores([[-6, -140, 2.5], [206, -60, 2.5], [70, -8, 2], [120, -14, 2.5]])}</g>`],
+    music: () => {
+      const bars = (list, y, w) => list.map(([x, h]) => `<rect x="${x - w / 2}" y="${y - h}" width="${w}" height="${h + 60}" rx="${w / 2}"/>`).join('');
+      const staff = (f, w) => [0, 1, 2, 3, 4].map(i => `<path d="${f(i)}" stroke-width="${w}"/>`).join('');
+      return [`<g fill="none" stroke="${GLOW}">${[30, 48, 68, 90, 114].map((q, i) => `<circle cx="100" cy="262" r="${q}" stroke-width="2.5" stroke-opacity="${.75 - i * .14}"/>`).join('')}</g><circle cx="100" cy="262" r="19" fill="${GOLD}"/>
+      <g fill="${tint(42)}">${bars([[8, 200], [24, 150], [40, 176], [56, 120], [72, 84], [88, 54], [104, 40], [120, 62], [136, 96], [152, 150], [168, 128], [184, 190], [198, 160]], 372, 11)}</g><path fill="${tint(42)}" d="M0 368H200V500H0z"/>
+      <g fill="var(--d3)">${bars([[2, 190], [22, 128], [42, 156], [62, 70], [140, 78], [160, 164], [180, 118], [199, 196]], 416, 13)}</g><path fill="var(--d3)" d="M0 414C60 400 140 400 200 414V500H0z"/>
+      <g fill="${GLOW}">${bars([[10, 96], [30, 52], [172, 60], [192, 108]], 470, 12)}</g><path fill="${tint(28)}" d="M0 462C50 446 150 446 200 462V500H0z"/>
+      <g fill="none" stroke="${GOLD}">${staff(i => `M${97 + i * 1.5} 372C${70 + i * 6} 400 ${110 + i * 9} 424 ${84 + i * 14} 452S${52 + i * 24} 484 ${52 + i * 24} 502`, 2)}</g><g fill="${GOLD}">${note(70, 330, .7, 0)}${note(134, 316, .8, 2)}${note(108, 440, .8, 1)}</g>`,
+      `<g fill="${GLOW}"><rect x="-10" y="-32" width="9" height="46" rx="4.5"/><rect x="202" y="-46" width="9" height="60" rx="4.5"/></g><g fill="var(--d3)"><rect x="0" y="-64" width="10" height="80" rx="5"/><rect x="190" y="-88" width="10" height="104" rx="5"/></g>
+      <path fill="${tint(28)}" d="M-14 14C-16 2 0-8 20-8H180C202-8 218 2 214 16 210 32 176 26 154 33S108 28 84 35 40 28 18 31-12 28-14 14z"/><path fill="var(--d3)" fill-opacity=".55" d="M4 10C10 0 34-8 52-8H150C176-6 200 4 200 14 180 24 140 18 104 24S0 26 4 10z"/>
+      <g fill="none" stroke="${GOLD}" stroke-linecap="round">${staff(i => `M${52 + i * 24}-8C${52 + i * 24} ${20 - i * 5} ${96 + i * 18} ${33 - i * 7} ${211 - Math.abs(i - 2) * 2} ${27 - i * 5}`, 1.8)}</g>
+      <g fill="${GOLD}">${note(28, 18, .8, 1)}${note(150, 14, .8, 3)}${note(-6, -86, .8, 0)}${note(205, -120, 1, 2)}${note(212, -64, .65, 1)}</g>`];
+    }
+  };
+
   const loaded = new Set();
   function font(f) {
     if (loaded.has(f)) return;
@@ -157,6 +204,8 @@ window.LinkPage = (() => {
     }).join('');
     const doors = !home ? '' : Object.keys(pages).filter(p => p !== 'index').map(p => {
       const d = pages[p], q = d.look || {}, b = hex(q.bg, '#222222'), t = hex(q.land, '#444444'), a = hex(q.accent, '#cccccc');
+      const world = Object.hasOwn(WORLDS, q.scene) && WORLDS[q.scene]();
+      if (world) return `<li><a class="portal" href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d5:${inkOn(hex(q.text, ''), hex(k.bg, '#222222'))};--d6:${readable(a, b)}"><i class="lp-world" aria-hidden="true"><svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax slice">${world[0]}</svg></i><svg class="lp-spill" viewBox="0 -300 200 340" aria-hidden="true">${world[1]}</svg><span>${esc(d.name)}</span></a></li>`;
       return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${inkOn(hex(q.text, ''), b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
     }).join('');
     const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
