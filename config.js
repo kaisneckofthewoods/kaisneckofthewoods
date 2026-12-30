@@ -34,6 +34,7 @@ window.LINK_PAGES = {
     "name": "Eclectic Easel",
     "bio": "Art, iPad timelapses, recreated old drawings and craft projects.",
     "photo": "img/eclectic-easel.webp",
+    "portal": "img/portals/eclectic-easel.svg",
     "links": [
       {
         "title": "Watch on YouTube",
@@ -89,6 +90,7 @@ window.LINK_PAGES = {
     "name": "Mossy Den",
     "bio": "Gaming, funny videos and behind the scenes. Less refined and more random!",
     "photo": "img/mossy-den.webp",
+    "portal": "img/portals/mossy-den.svg",
     "links": [
       {
         "title": "Watch on YouTube",
@@ -144,6 +146,7 @@ window.LINK_PAGES = {
     "name": "Sylvan Studio",
     "bio": "Music: covers, originals and the songwriting process.",
     "photo": "img/sylvan-studio.webp",
+    "portal": "img/portals/sylvan-studio.svg",
     "links": [
       {
         "title": "Watch on YouTube",

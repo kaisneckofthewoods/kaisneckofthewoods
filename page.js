@@ -15,7 +15,7 @@ window.LinkPage = (() => {
   const SHAPES = { round: '18px', pill: '42px', square: '0px' };
   const OWN = {
     mail: 'M2 5h20v14H2zm2 3.2V17h16V8.200l-8 5.300zM5.200 7l6.800 4.500L18.800 7z',
-    phone: 'M6.600 2 10 7.500 7.800 9.800a13 13 0 0 0 6.400 6.400l2.300-2.200L22 17.400 19.500 22C10 22 2 14 2 4.500z',
+    phone: 'M6.600 2 10 7.5 7.800 9.800a13 13 0 0 0 6.400 6.400l2.300-2.200L22 17.400 19.5 22C10 22 2 14 2 4.5z',
     link: 'M14 3h7v7h-2V6.400l-8.300 8.300-1.400-1.400L17.600 5H14zM4 5h6v2H5v12h12v-5h2v7H3V5z'
   };
   const HOSTS = { 'twitter.com': 'x', 'x.com': 'x', 'youtu.be': 'youtube', 'fb.com': 'facebook', 'wa.me': 'whatsapp', 'discord.gg': 'discord', 'bsky.app': 'bluesky', 'pin.it': 'pinterest', 'threads.net': 'threads', 'twitch.tv': 'twitch' };
@@ -120,6 +120,42 @@ window.LinkPage = (() => {
     }
   };
 
+  // Portal drawings come straight from the SVG files in img/portals, as exported from Affinity.
+  // Each is on a 1040 x 1600 canvas: the arch is 800 wide, from x 120, with its step at y 1400.
+  // Layer names matter: "...Spill" is what pours out of the doorway, "...Floating" are the bits that drift,
+  // and "...World" and "...Frame" are the arch, which phones stretch taller.
+  const TALL = 171, phone = matchMedia('(max-width:599px)'), art = {};
+  function stretch(svg) {
+    const part = n => svg.querySelector(`[id$="${n}"]`);
+    const clip = svg.querySelector('[id$="World"] clipPath path'), frame = part('Frame'), sky = svg.querySelector('[id$="World"] rect');
+    const plain = p => p?.getAttribute('d') && !/[^MLCZ\d\s,.e-]/.test(p.getAttribute('d'));
+    if (!plain(clip) || !plain(frame) || !sky) return false;
+    for (const p of [clip, frame]) p.setAttribute('d', p.getAttribute('d').replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => +y < 300 ? `${x},${y - TALL}` : m));
+    sky.setAttribute('y', sky.getAttribute('y') - TALL);
+    sky.setAttribute('height', +sky.getAttribute('height') + TALL);
+    svg.setAttribute('viewBox', `0 ${-4 * TALL} 1040 ${1600 + 4 * TALL}`);
+    return true;
+  }
+  const wrap = (el, cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', cls); el.replaceWith(g); g.append(el); };
+  async function portal(box) {
+    const src = box.dataset.art, key = src.replace(/\W+/g, '-');
+    try {
+      const text = await (art[src] ??= fetch(src).then(r => r.ok ? r.text() : Promise.reject(r.status)));
+      // The three files reuse the same ids for colours and masks, so each gets its own prefix.
+      const own = text.replace(/\bid="/g, `id="${key}-`).replace(/url\(#/g, `url(#${key}-`).replace(/href="#/g, `href="#${key}-`);
+      const svg = document.importNode(new DOMParser().parseFromString(own, 'image/svg+xml').querySelector('svg'), true);
+      svg.removeAttribute('width'); svg.removeAttribute('height');
+      // Round off the arch's bottom left corner like the right one.
+      svg.querySelectorAll('[id$="Frame"], [id$="World"] clipPath path').forEach(p => p.setAttribute('d', (p.getAttribute('d') || '').replace(/^M0,500L/, 'M0,494L').replace(/L0,500Z$/, 'Z')));
+      box.classList.toggle('tall', phone.matches && stretch(svg));
+      const spill = svg.querySelector('[id$="Spill"]');
+      if (spill) wrap(spill, 'lp-spill');
+      [...svg.querySelectorAll('[id$="Floating"] > *')].forEach((el, i) => wrap(el, `drift d${i % 4}`));
+      box.replaceChildren(svg);
+    } catch { delete art[src]; }
+  }
+  phone.addEventListener('change', () => document.querySelectorAll('[data-art]').forEach(portal));
+
   const loaded = new Set();
   function font(f) {
     if (loaded.has(f)) return;
@@ -157,12 +193,14 @@ window.LinkPage = (() => {
     }).join('');
     const doors = !home ? '' : Object.keys(pages).filter(p => p !== 'index').map(p => {
       const d = pages[p], q = d.look || {}, b = hex(q.bg, '#222222'), t = hex(q.land, '#444444'), a = hex(q.accent, '#cccccc');
+      if (isImage(d.portal)) return `<li><a class="portal" href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d5:${inkOn(hex(q.text, ''), hex(k.bg, '#222222'))};--d6:${readable(a, b)}"><i class="lp-art" data-art="${esc(d.portal)}" aria-hidden="true"></i><span>${esc(d.name)}</span></a></li>`;
       return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${inkOn(hex(q.text, ''), b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
     }).join('');
     const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
     el.innerHTML = `${scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
       <div class="lp-in">${back}<header class="lp-who">${photo}<h1>${esc(c.name)}</h1>${c.bio ? `<p class="lp-bio">${esc(c.bio)}</p>` : ''}${c.about ? `<p class="lp-about">${esc(c.about)}</p>` : ''}${socials ? `<nav class="lp-social" aria-label="Social profiles">${socials}</nav>` : ''}</header>
       ${doors ? `<ul class="lp-doors">${doors}</ul>` : ''}${links ? `<ul class="lp-links">${links}</ul>` : ''}${c.tagline ? `<p class="lp-tag">${esc(c.tagline)}</p>` : ''}<footer class="lp-foot"><button type="button">Share this page</button></footer></div>`;
+    el.querySelectorAll('[data-art]').forEach(portal);
     const b = el.querySelector('.lp-foot button');
     b.onclick = async () => {
       try {
