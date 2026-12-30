@@ -25,3 +25,7 @@ Any static host works. With GitHub Pages: open the repository's **Settings > Pag
 The editor can be online too: visitors can open it, but it can't change your pages.
 
 Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
+
+## Portal drawings
+
+The three doorways on the main page are the SVG files in `img/portals`, exported from Affinity. To change one, replace its file with a new export. Keep the 1040 x 1600 canvas and the layer names (`...-World`, `...-Frame`, `...-Spill`, `...-Floating`), because the page uses them to show the spill on hover, move the floating bits and stretch the arch on phones.
