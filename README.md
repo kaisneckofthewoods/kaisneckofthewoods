@@ -29,3 +29,5 @@ Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
 ## Portal drawings
 
 The three doorways on the main page are the SVG files in `img/portals`, exported from Affinity. To change one, replace its file with a new export. Keep the 1040 x 1600 canvas and the layer names (`...-World`, `...-Frame`, `...-Spill`, `...-Floating`), because the page uses them to show the spill on hover, move the floating bits and stretch the arch on phones.
+
+`img/hills.svg` is the drawing behind the main page. It is set as `backdrop` in `config.js` and replaces the scenery at the bottom of the page; take that line out to bring the scenery back. Keep `preserveAspectRatio="none"` in the file, so very wide screens can stretch it.

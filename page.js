@@ -197,7 +197,7 @@ window.LinkPage = (() => {
       return `<li><a href="${esc(p)}" data-page="${esc(p)}" style="--d1:${t};--d2:${b};--d3:${a};--d4:${readable(a, t)};--d5:${inkOn(hex(q.text, ''), b)}">${isImage(d.photo) ? `<img src="${esc(d.photo)}" alt="">` : `<b aria-hidden="true">${esc([...String(d.name || '')][0])}</b>`}<span>${esc(d.name)}</span></a></li>`;
     }).join('');
     const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
-    el.innerHTML = `${scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
+    el.innerHTML = `${isImage(c.backdrop) ? `<div class="lp-backdrop" style="background-image:url('${esc(c.backdrop)}')"></div>` : scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
       <div class="lp-in">${back}<header class="lp-who">${photo}<h1>${esc(c.name)}</h1>${c.bio ? `<p class="lp-bio">${esc(c.bio)}</p>` : ''}${c.about ? `<p class="lp-about">${esc(c.about)}</p>` : ''}${socials ? `<nav class="lp-social" aria-label="Social profiles">${socials}</nav>` : ''}</header>
       ${doors ? `<ul class="lp-doors">${doors}</ul>` : ''}${links ? `<ul class="lp-links">${links}</ul>` : ''}${c.tagline ? `<p class="lp-tag">${esc(c.tagline)}</p>` : ''}<footer class="lp-foot"><button type="button">Share this page</button></footer></div>`;
     el.querySelectorAll('[data-art]').forEach(portal);

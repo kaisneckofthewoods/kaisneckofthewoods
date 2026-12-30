@@ -8,6 +8,7 @@ window.LINK_PAGES = {
     "about": "Tranquil nature shots and cinematics",
     "tagline": "Stay a while.",
     "photo": "img/kais-neck-of-the-woods.webp",
+    "backdrop": "img/hills.svg",
     "links": [],
     "socials": [
       "https://www.youtube.com/@KaisNeckoftheWoods",
