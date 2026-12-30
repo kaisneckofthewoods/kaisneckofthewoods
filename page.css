@@ -12,7 +12,7 @@
 .lp-back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-32px 0 -8px;color:inherit;font-weight:700;text-decoration:none}
 .lp-back:hover{text-decoration:underline}
 .lp-doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lp-doors a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;height:100%;min-height:210px;padding:14px 8px 16px;border-radius:999px 999px 10px 10px;border:2px solid var(--d3);background:linear-gradient(var(--d1),var(--d2));color:var(--d5);text-align:center;text-decoration:none;font-weight:700;line-height:1.2;transition:transform .15s}
+.lp-doors a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;height:100%;min-height:270px;padding:14px 8px 16px;border-radius:999px 999px 10px 10px;border:2px solid var(--d3);background:linear-gradient(var(--d1),var(--d2));color:var(--d5);text-align:center;text-decoration:none;font-weight:700;line-height:1.2;transition:transform .15s}
 .lp-doors a:hover{transform:translateY(-4px)}
 .lp img.lp-photo{width:144px;height:144px;background:none;padding:0;border:2px solid var(--accent)}
 .lp-doors img{width:100%;max-width:170px;aspect-ratio:1;margin-block:18px auto;border-radius:50%;border:2px solid var(--d3)}
@@ -53,7 +53,7 @@
   .lp:not(.home) .lp-in{grid-template-rows:auto auto 1fr}
   .home .lp-in{display:flex;max-width:860px;padding-top:56px;gap:30px}
   .home .lp-doors{gap:36px}
-  .home .lp-doors a{min-height:290px;padding:22px 16px 24px}
+  .home .lp-doors a{min-height:400px;padding:22px 16px 24px}
   .home .lp-doors b{font-size:104px}
   .home .lp-doors img{margin-top:14px}
   .home .lp-doors span{font-size:19px}
@@ -69,3 +69,22 @@
   .lp-scene{height:34%}
 }
 @media(prefers-reduced-motion:reduce){.lp-links a,.lp-doors a{transition:none}}
+@media(min-width:600px) and (max-width:899px){.lp-doors a{min-height:320px}}
+
+/* Music */
+.lp-music{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border:1.5px solid #ebd3a0;border-radius:22px;background:color-mix(in srgb,var(--m,#002823) 82%,transparent);color:#ebd3a0;font:700 15px/1.2 Lato,system-ui,sans-serif;cursor:pointer}
+.lp-music:focus-visible{outline:3px solid #fff3d6;outline-offset:3px}
+.lp-music i{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+.lp-music i b{width:3.5px;height:5px;border-radius:2px;background:currentColor}
+.lp-music.on i b{height:16px;transform-origin:bottom;animation:beat 1.5s ease-in-out infinite}
+.lp-music i b:nth-child(2){animation-delay:-.5s!important}.lp-music i b:nth-child(3){animation-delay:-1s!important}
+@keyframes beat{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.lp-doors a{transition:transform .15s,box-shadow 1.2s}
+.lp-doors a.sings{animation:glow 3s ease-in-out infinite}
+.lp-photo{transition:box-shadow 1.2s}.lp-photo.sings{box-shadow:0 0 34px -2px var(--accent)}
+@keyframes glow{0%,100%{box-shadow:0 0 20px -4px var(--d3)}50%{box-shadow:0 0 38px 3px var(--d3)}}
+@media(prefers-reduced-motion:reduce){.lp-music i b{animation:none!important}.lp-doors a.sings{animation:none;box-shadow:0 0 30px 0 var(--d3)}}
+#page:focus{outline:none}
+/* Room for the music button above the photo and the back link on phones. */
+@media(max-width:599px){.lp-music~.home .lp-in{padding-top:66px}}
+@media(max-width:380px){.lp-music~.lp:not(.home) .lp-in{padding-top:88px}}
