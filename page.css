@@ -114,3 +114,10 @@
 }
 @media(max-width:599px){.lp-doors:has(.portal){gap:18px;padding-inline:3px}.lp-art{aspect-ratio:200/510}.lp-art:not(.tall):has(svg){aspect-ratio:200/339}.portal.sings .lp-art{box-shadow:0 0 24px 0 var(--d6)}}
 @media(prefers-reduced-motion:reduce){.portal .drift{animation:none}.lp .lp-spill,.lp-art,.lp .portal span{transition:none}}
+
+/* The main page shrinks to fit shorter desktop windows, so the doorways show without scrolling. */
+@media(min-width:820px) and (max-height:1080px){.home .lp-in{zoom:.9}.lp-backdrop{background-size:100% 100%}}
+@media(min-width:820px) and (max-height:965px){.home .lp-in{zoom:.8}}
+@media(min-width:820px) and (max-height:855px){.home .lp-in{zoom:.75}.home .lp-about{font-size:18px}}
+@media(min-width:820px) and (max-height:800px){.home .lp-in{zoom:.68}.home .lp-about{font-size:19px}}
+@media(min-width:820px) and (max-height:690px){.home .lp-in{zoom:.6}.home .lp-about{font-size:20px}}
