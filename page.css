@@ -88,21 +88,3 @@
 /* Room for the music button above the photo and the back link on phones. */
 @media(max-width:599px){.lp-music~.home .lp-in{padding-top:66px}}
 @media(max-width:380px){.lp-music~.lp:not(.home) .lp-in{padding-top:88px}}
-
-/* Portal doorways: a little world inside each arch that spills out over the step. */
-.lp .lp-doors a.portal{position:relative;justify-content:flex-start;gap:0;min-height:0;padding:0;border:0;background:none;border-radius:999px 999px 10px 10px}
-.lp-world{display:block;width:100%;height:270px;overflow:hidden;box-sizing:border-box;border:2px solid var(--d6);border-radius:999px 999px 6px 6px;background:radial-gradient(circle at 50% 58%,var(--d3),var(--d1) 48%,var(--d2) 88%);box-shadow:0 0 22px -4px var(--d6);transition:box-shadow 1.2s}
-.lp-world svg{display:block;width:100%;height:100%}
-.lp-spill{position:absolute;left:0;top:270px;width:100%;aspect-ratio:200/340;transform:translateY(-88.24%) scale(1);transform-origin:50% 88.24%;overflow:visible;pointer-events:none;transition:transform 1.6s cubic-bezier(.3,1.4,.5,1)}
-.lp .portal span{position:relative;margin-top:min(56px,7cqi + 14px)}
-.portal.sings .lp-world{box-shadow:0 0 44px 2px var(--d6)}
-.portal.sings .lp-spill{transform:translateY(-88.24%) scale(1.04)}
-.lp-doors a.portal.sings{animation:none;box-shadow:none}
-.portal .drift{animation:drift 6s ease-in-out infinite alternate}
-.portal .d1{animation-delay:-1.7s}.portal .d2{animation-delay:-3.1s}.portal .d3{animation-delay:-4.4s}
-@keyframes drift{from{transform:translateY(5px)}to{transform:translateY(-9px)}}
-@media(max-width:599px){.lp-doors:has(.portal){gap:18px;padding-inline:3px}.portal.sings .lp-world{box-shadow:0 0 24px 0 var(--d6)}}
-@media(max-width:380px){.lp-world{height:230px}.lp-spill{top:230px}}
-@media(min-width:600px){.lp-world{height:320px}.lp-spill{top:320px}}
-@media(min-width:900px){.lp-world{height:400px}.lp-spill{top:400px}}
-@media(prefers-reduced-motion:reduce){.portal .drift{animation:none}.lp-spill,.lp-world{transition:none}}
