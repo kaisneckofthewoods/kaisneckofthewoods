@@ -116,7 +116,13 @@ function go(p) { page = p; began = Math.ceil(next / 16) * 16; if (timer) set(wan
 // How many beats of the music you have heard so far, so drawings can move in time with it.
 const beat = () => timer ? (next - (nextAt - ac.currentTime + (ac.outputLatency || 0)) / (BEAT / 4)) / 4 : null;
 document.addEventListener('visibilitychange', () => document.hidden && timer && stop());
-return { beat, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
+// One Sylvan Studio note on its own, for the songbook page, where every note on the staff can be plucked.
+function pluck(n, v) {
+  ac ||= new (window.AudioContext || window.webkitAudioContext)(); bus ||= desk(ac); ac.resume();
+  if (!timer) { bus.sylvan.gain.cancelScheduledValues(0); bus.sylvan.gain.value = 1; }
+  PLAY.sylvan(ac, bus.sylvan, ac.currentTime + .02, .8, n, v);
+}
+return { pluck, TUNE, beat, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
 })();
 
 // The button, the glowing doorways, and moving between pages without stopping the music.
