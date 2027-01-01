@@ -137,6 +137,35 @@ window.LinkPage = (() => {
     return true;
   }
   const wrap = (el, cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', cls); el.replaceWith(g); g.append(el); };
+  // A soft light on each mushroom's spots, slowly breathing. Spots are the pale gold shapes that are slightly
+  // see-through, which tells them apart from the moon and the sparkles. Each mushroom keeps its own time.
+  const NS = 'http://www.w3.org/2000/svg';
+  function glow(svg, key) {
+    const shrooms = new Map();
+    for (const s of svg.querySelectorAll('circle, ellipse, path')) {
+      const o = +s.style.fillOpacity, [r, g, b] = (s.style.fill.match(/\d+/g) || []).map(Number);
+      if (!(o > .5 && o < 1 && r > 215 && g > 185 && r - b > 30)) continue;
+      let top = s;
+      while (top.parentNode !== svg && ![...top.parentNode.children].some(c => c !== s && c.tagName === 'path')) top = top.parentNode;
+      shrooms.set(top, [...(shrooms.get(top) || []), s]);
+    }
+    if (!shrooms.size) return;
+    svg.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="${key}-glow"><stop stop-color="#fff3d6"/><stop offset=".38" stop-color="#ffe3b0" stop-opacity=".6"/><stop offset="1" stop-color="#ffb0dc" stop-opacity="0"/></radialGradient></defs>`);
+    let n = 0;
+    for (const [top, spots] of shrooms) {
+      const g = document.createElementNS(NS, 'g'), home = top.parentNode.getScreenCTM().inverse();
+      g.setAttribute('class', 'spot-glow');
+      g.style.animationDuration = `${5 + n * 7 % 5 * .5}s`;
+      g.style.animationDelay = `${-(n++ * 2.3 % 10)}s`;
+      for (const s of spots) {
+        const b = s.getBBox(), m = home.multiply(s.getScreenCTM()), e = document.createElementNS(NS, 'ellipse');
+        const at = { cx: b.x + b.width / 2, cy: b.y + b.height / 2, rx: b.width * 1.3, ry: b.height * 1.3, fill: `url(#${key}-glow)`, transform: `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f]})` };
+        for (const k in at) e.setAttribute(k, at[k]);
+        g.append(e);
+      }
+      top.after(g);
+    }
+  }
   async function portal(box) {
     const src = box.dataset.art, key = src.replace(/\W+/g, '-');
     try {
@@ -152,6 +181,7 @@ window.LinkPage = (() => {
       if (spill) wrap(spill, 'lp-spill');
       [...svg.querySelectorAll('[id$="Floating"] > *')].forEach((el, i) => wrap(el, `drift d${i % 4}`));
       box.replaceChildren(svg);
+      if (/mossy/.test(src)) try { glow(svg, key); } catch {}
     } catch { delete art[src]; }
   }
   phone.addEventListener('change', () => document.querySelectorAll('[data-art]').forEach(portal));
