@@ -124,18 +124,24 @@ window.LinkPage = (() => {
   // Each is on a 1040 x 1600 canvas: the arch is 800 wide, from x 120, with its step at y 1400.
   // Layer names matter: "...Spill" is what pours out of the doorway, "...Floating" are the bits that drift,
   // and "...World" and "...Frame" are the arch, which phones stretch taller.
-  const TALL = 171, phone = matchMedia('(max-width:599px)'), art = {};
-  function stretch(svg) {
+  const phone = matchMedia('(max-width:599px)'), art = {};
+  // Returns a function that makes the arch taller by t (the doorway is 200 wide and 339 tall), or null if the file can't stretch.
+  function stretcher(svg) {
     const part = n => svg.querySelector(`[id$="${n}"]`);
     const clip = svg.querySelector('[id$="World"] clipPath path'), frame = part('Frame'), sky = svg.querySelector('[id$="World"] rect');
     const plain = p => p?.getAttribute('d') && !/[^MLCZ\d\s,.e-]/.test(p.getAttribute('d'));
-    if (!plain(clip) || !plain(frame) || !sky) return false;
-    for (const p of [clip, frame]) p.setAttribute('d', p.getAttribute('d').replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => +y < 300 ? `${x},${y - TALL}` : m));
-    sky.setAttribute('y', sky.getAttribute('y') - TALL);
-    sky.setAttribute('height', +sky.getAttribute('height') + TALL);
-    svg.setAttribute('viewBox', `0 ${-4 * TALL} 1040 ${1600 + 4 * TALL}`);
-    return true;
+    if (!plain(clip) || !plain(frame) || !sky) return null;
+    const paths = [clip, frame].map(p => [p, p.getAttribute('d')]), y0 = +sky.getAttribute('y'), h0 = +sky.getAttribute('height');
+    return t => {
+      for (const [p, d] of paths) p.setAttribute('d', d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => +y < 300 ? `${x},${y - t}` : m));
+      sky.setAttribute('y', y0 - t);
+      sky.setAttribute('height', h0 + t);
+      svg.setAttribute('viewBox', `0 ${-4 * t} 1040 ${1600 + 4 * t}`);
+      svg.style.bottom = `${-5000 / (339 + t)}%`;
+    };
   }
+  // On phones the doorways take whatever height is left on the screen, and each drawing follows its doorway.
+  const sizes = new ResizeObserver(list => list.forEach(({ target }) => target.fit?.()));
   const wrap = (el, cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', cls); el.replaceWith(g); g.append(el); };
   // A soft light on each mushroom's spots, slowly breathing. Spots are the pale gold shapes that are slightly
   // see-through, which tells them apart from the moon and the sparkles. Each mushroom keeps its own time.
@@ -176,7 +182,11 @@ window.LinkPage = (() => {
       svg.removeAttribute('width'); svg.removeAttribute('height');
       // Round off the arch's bottom left corner like the right one.
       svg.querySelectorAll('[id$="Frame"], [id$="World"] clipPath path').forEach(p => p.setAttribute('d', (p.getAttribute('d') || '').replace(/^M0,500L/, 'M0,494L').replace(/L0,500Z$/, 'Z')));
-      box.classList.toggle('tall', phone.matches && stretch(svg));
+      const stretch = stretcher(svg);
+      box.classList.toggle('fixed', !stretch);
+      box.fit = stretch && (() => stretch(phone.matches && box.clientWidth ? Math.max(0, box.clientHeight / box.clientWidth * 200 - 339) : 0));
+      box.fit?.();
+      sizes.observe(box);
       const spill = svg.querySelector('[id$="Spill"]');
       if (spill) wrap(spill, 'lp-spill');
       [...svg.querySelectorAll('[id$="Floating"] > *')].forEach((el, i) => wrap(el, `drift d${i % 4}`));
@@ -184,7 +194,18 @@ window.LinkPage = (() => {
       if (/mossy/.test(src)) try { glow(svg, key); } catch {}
     } catch { delete art[src]; }
   }
-  phone.addEventListener('change', () => document.querySelectorAll('[data-art]').forEach(portal));
+  phone.addEventListener('change', () => document.querySelectorAll('[data-art]').forEach(box => box.fit?.()));
+  // The part of the screen you can see between the browser's bars, for browsers that count the space behind them.
+  let seenWidth = 0;
+  const see = () => {
+    if (innerWidth === seenWidth) return;
+    seenWidth = innerWidth;
+    const root = document.documentElement;
+    root.style.setProperty('--seen', innerHeight + 'px');
+    root.classList.toggle('tiny', innerHeight <= 620);
+  };
+  see();
+  addEventListener('resize', see);
 
   const loaded = new Set();
   function font(f) {
@@ -229,7 +250,7 @@ window.LinkPage = (() => {
     const back = home ? '' : `<a class="lp-back" href="./" data-page="index"><span aria-hidden="true">←</span> ${esc(pages.index.name)}</a>`;
     el.innerHTML = `${isImage(c.backdrop) ? `<div class="lp-backdrop" style="background-image:url('${esc(c.backdrop)}')"></div>` : scene === 'none' ? '' : `<svg class="lp-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${spread(SCENES[scene]())}</svg>`}
       ${home && c.blog ? `<a class="lp-blog" href="blog"><svg viewBox="2130 1010 620 950" aria-hidden="true"><path d="M2157,1445C2168,1255 2267,1201 2337,1106C2365,1068 2416,1063 2394,1026C2469,1117 2369,1149 2382,1190C2383,1192 2389,1192 2393,1189C2402,1183 2405,1164 2405,1161C2430,1211 2402,1279 2441,1327C2445,1312 2444,1313 2442,1297C2482,1372 2475,1438 2545,1467C2542,1449 2541,1449 2538,1441C2588,1490 2570,1502 2607,1562C2610,1551 2610,1552 2610,1540C2623,1555 2740,1720 2590,1850C2500,1925 2400,1950 2326,1900C2230,1800 2160,1650 2157,1445Z"/></svg>${esc(c.blog)}</a>` : ''}
-      <div class="lp-in">${back}<header class="lp-who">${photo}<h1>${esc(c.name)}</h1>${c.bio ? `<p class="lp-bio">${esc(c.bio)}</p>` : ''}${c.about ? `<p class="lp-about">${esc(c.about)}</p>` : ''}${socials ? `<nav class="lp-social" aria-label="Social profiles">${socials}</nav>` : ''}</header>
+      <div class="lp-in">${back}<header class="lp-who">${photo}<h1>${home ? esc(c.name).replace(/^(\S+?&#39;s) /, '<span class="lp-whose">$1</span> ') : esc(c.name)}</h1>${c.bio ? `<p class="lp-bio">${esc(c.bio)}</p>` : ''}${c.about ? `<p class="lp-about">${esc(c.about)}</p>` : ''}${socials ? `<nav class="lp-social" aria-label="Social profiles">${socials}</nav>` : ''}</header>
       ${doors ? `<ul class="lp-doors">${doors}</ul>` : ''}${links ? `<ul class="lp-links">${links}</ul>` : ''}${c.tagline ? `<p class="lp-tag">${esc(c.tagline)}</p>` : ''}<footer class="lp-foot"><button type="button">Share this page</button></footer></div>`;
     el.querySelectorAll('[data-art]').forEach(portal);
     const b = el.querySelector('.lp-foot button');
