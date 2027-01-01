@@ -89,7 +89,7 @@ function step(ac, bus, s, t, on) {
 
 
 const ORDER = ['woods', 'easel', 'den', 'sylvan'];
-const OF = { index: 'woods', 'eclectic-easel': 'easel', 'mossy-den': 'den', 'sylvan-studio': 'sylvan' };
+const OF = { index: 'woods', blog: 'woods', 'eclectic-easel': 'easel', 'mossy-den': 'den', 'sylvan-studio': 'sylvan' };
 const SOLO = { woods: 'Neck of the Woods', easel: 'Eclectic Easel', den: 'Mossy Den', sylvan: 'Sylvan Studio' };
 const JOIN = 4 * 4 * 4; // a new motif joins every four bars (counted in sixteenth notes)
 const on = new Set();
@@ -100,8 +100,7 @@ function set(want) {
   for (const k of ORDER) { const g = bus[k].gain; if (want.includes(k)) { on.add(k); g.cancelScheduledValues(0); g.setTargetAtTime(1, ac.currentTime, .03); } else if (on.delete(k)) { g.cancelScheduledValues(0); g.setTargetAtTime(0, ac.currentTime, .35); } }
   changed();
 }
-// The blog page plays all four from the start.
-const wanted = () => page === 'blog' ? ORDER : page === 'index' ? ORDER.slice(0, 1 + Math.max(0, Math.min(3, Math.floor((next - began) / JOIN)))) : [OF[page]];
+const wanted = () => page === 'index' ? ORDER.slice(0, 1 + Math.max(0, Math.min(3, Math.floor((next - began) / JOIN)))) : [OF[page]];
 function tick() { while (nextAt < ac.currentTime + .14) { set(wanted()); step(ac, bus, next, nextAt, on); next++; nextAt += BEAT / 4; } }
 function play() {
   ac ||= new (window.AudioContext || window.webkitAudioContext)(); bus ||= desk(ac); ac.resume();
