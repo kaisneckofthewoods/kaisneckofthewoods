@@ -141,7 +141,7 @@
   .home .lp-who{gap:clamp(4px,var(--v)*.04 - 24px,12px)}
   .lp.home.script h1{font-size:clamp(38px,var(--v)*.08 - 14px,min(54px,12.4cqi))}
   /* "Kai's" sits in the top left corner, balancing the music button. */
-  .home .lp-whose{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 8px);left:20px;line-height:44px;font-size:1.05em}
+  .home .lp-whose{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 8px);left:20px;line-height:44px;font-size:1.05em;color:var(--ink)}
   .lp.home.bio-font .lp-bio{font-size:min(22px,4.9cqi)}
   .home .lp-social{flex-wrap:nowrap;align-self:stretch}
   .home .lp-social a{flex:0 1 44px}
