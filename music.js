@@ -100,7 +100,8 @@ function set(want) {
   for (const k of ORDER) { const g = bus[k].gain; if (want.includes(k)) { on.add(k); g.cancelScheduledValues(0); g.setTargetAtTime(1, ac.currentTime, .03); } else if (on.delete(k)) { g.cancelScheduledValues(0); g.setTargetAtTime(0, ac.currentTime, .35); } }
   changed();
 }
-const wanted = () => page === 'index' ? ORDER.slice(0, 1 + Math.max(0, Math.min(3, Math.floor((next - began) / JOIN)))) : [OF[page]];
+// The blog page plays all four from the start.
+const wanted = () => page === 'blog' ? ORDER : page === 'index' ? ORDER.slice(0, 1 + Math.max(0, Math.min(3, Math.floor((next - began) / JOIN)))) : [OF[page]];
 function tick() { while (nextAt < ac.currentTime + .14) { set(wanted()); step(ac, bus, next, nextAt, on); next++; nextAt += BEAT / 4; } }
 function play() {
   ac ||= new (window.AudioContext || window.webkitAudioContext)(); bus ||= desk(ac); ac.resume();
@@ -112,8 +113,10 @@ function play() {
 function stop() { clearInterval(timer); timer = 0; on.clear(); if (bus) for (const k in bus) { bus[k].gain.cancelScheduledValues(0); bus[k].gain.setTargetAtTime(0, ac.currentTime, .12); } changed(); }
 // Moving to another page keeps the beat. Coming home starts the joining-in again from the next bar.
 function go(p) { page = p; began = Math.ceil(next / 16) * 16; if (timer) set(wanted().filter(Boolean)); }
+// How many beats of the music you have heard so far, so drawings can move in time with it.
+const beat = () => timer ? (next - (nextAt - ac.currentTime + (ac.outputLatency || 0)) / (BEAT / 4)) / 4 : null;
 document.addEventListener('visibilitychange', () => document.hidden && timer && stop());
-return { toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
+return { beat, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
 })();
 
 // The button, the glowing doorways, and moving between pages without stopping the music.
