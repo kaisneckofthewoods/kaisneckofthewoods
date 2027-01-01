@@ -4,6 +4,7 @@ Connected links pages, in the style of Linktree. Plain HTML, CSS and JavaScript,
 
 - `index.html`: Kai's Neck of the Woods, the main page, with a doorway to each other page
 - `eclectic-easel.html`, `mossy-den.html`, `sylvan-studio.html`: the brand pages
+- `blog.html`: the blog page, a tree whose leaves are posts. Until it opens to everyone, its content is encrypted in `blog.locked` and needs a password. Both files are built elsewhere, so don't edit them by hand. The button to it is the `blog` line in `config.js`; take that line out to hide the button
 - `edit.html`: a visual editor for all of them, with a live phone and desktop preview
 - `music.js`: the background music, one motif per brand over a shared hum, and its Play music button
 - `config.js`: names, links, colours and photos for every page

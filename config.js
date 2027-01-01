@@ -9,6 +9,7 @@ window.LINK_PAGES = {
     "tagline": "Stay a while.",
     "photo": "img/kais-neck-of-the-woods.webp",
     "backdrop": "img/hills.svg",
+    "blog": "Blog Tree",
     "links": [],
     "socials": [
       "https://www.youtube.com/@KaisNeckoftheWoods",
