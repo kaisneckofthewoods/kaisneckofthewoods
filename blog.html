@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai's Neck of the Woods</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+*{box-sizing:border-box}
+html{background:#002823;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#002823;color:#ebd3a0;font:17px/1.6 Lato,system-ui,sans-serif}
+.lock{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;padding:32px 20px;text-align:center;background:radial-gradient(circle at 50% 30%,#006758,#002823 65%)}
+.lock img{width:168px;height:168px;border-radius:50%;border:2px solid #00a28a}
+.lock h1{margin:0;font:400 clamp(44px,9vw,64px)/1.1 "Pinyon Script",cursive}
+.lock p{margin:0;max-width:34ch;font:italic 500 22px/1.3 "Cormorant Garamond",serif}
+.lock form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.lock input,.lock button{min-height:48px;padding:0 20px;border:1.5px solid #ebd3a0;border-radius:24px;font:inherit}
+.lock input{width:230px;background:#002823;color:#fff3d6}
+.lock button{background:#ebd3a0;color:#002823;font-weight:700;cursor:pointer}
+.lock button:disabled{opacity:.7}
+.lock a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.lock [role=status]{min-height:1.6em;font:400 16px/1.6 Lato,sans-serif}
+.lock :focus-visible{outline:3px solid #fff3d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="lock">
+  <img src="img/kais-neck-of-the-woods.webp" alt="">
+  <h1>Still growing</h1>
+  <p>This page isn't open yet. If you have the password, come on in.</p>
+  <form><input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required><button>Open</button></form>
+  <p role="status"></p>
+  <a href="./">← Kai's Neck of the Woods</a>
+</main>
+<noscript>Please turn on JavaScript to see this page.</noscript>
+<script src="music.js"></script>
+<script>
+// The page itself is encrypted in blog.locked. The password is never stored here: it makes the key that opens the file.
+(() => {
+  const form = document.querySelector('.lock form'), input = form.elements[0], button = form.elements[1], say = document.querySelector('[role=status]');
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), KEY = 'blog-key';
+  const file = fetch('blog.locked').then(r => r.ok ? r.json() : Promise.reject());
+  file.catch(() => {});
+  async function open(key, f) {
+    const raw = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['decrypt']);
+    const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(f.iv) }, raw, bytes(f.data));
+    const page = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    document.body.innerHTML = page.html; document.title = page.title;
+    const s = document.createElement('script'); s.textContent = page.js; document.body.append(s);
+  }
+  // Stays open until this tab is closed.
+  (async () => { try { const k = sessionStorage.getItem(KEY); if (k) await open(bytes(k), await file); } catch {} })();
+  form.onsubmit = async e => {
+    e.preventDefault(); button.disabled = true; say.textContent = 'Opening…';
+    let f;
+    try { f = await file; } catch { say.textContent = "The page didn't load. Refresh and try again."; button.disabled = false; return; }
+    try {
+      // Capital letters and spaces don't matter.
+      const word = new TextEncoder().encode(input.value.toLowerCase().replace(/\s/g, ''));
+      const base = await crypto.subtle.importKey('raw', word, 'PBKDF2', false, ['deriveBits']);
+      const key = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(f.salt), iterations: f.rounds }, base, 256));
+      await open(key, f);
+      try { sessionStorage.setItem(KEY, btoa(String.fromCharCode(...key))); } catch {}
+    } catch { say.textContent = "That password didn't work. Try again."; button.disabled = false; input.select(); }
+  };
+})();
+</script>
+</body>
+</html>

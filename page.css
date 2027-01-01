@@ -76,6 +76,12 @@
 @media(prefers-reduced-motion:reduce){.lp-links a,.lp-doors a{transition:none}}
 @media(min-width:600px) and (max-width:899px){.lp-doors a{min-height:320px}}
 
+/* The button to the blog page (blog.html), across from the music button. */
+.lp-blog{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border:1.5px solid currentColor;border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--ink);font:700 15px/1.2 Lato,system-ui,sans-serif;text-decoration:none}
+.lp-blog:hover{background:var(--ink);color:var(--bg)}
+.lp-blog svg{width:14px;height:21px;fill:#85ad2c;rotate:18deg}
+@media(max-width:350px){.lp-blog{top:62px}}
+
 /* Music */
 .lp-music{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border:1.5px solid #ebd3a0;border-radius:22px;background:color-mix(in srgb,var(--m,#002823) 82%,transparent);color:#ebd3a0;font:700 15px/1.2 Lato,system-ui,sans-serif;cursor:pointer}
 .lp-music:focus-visible{outline:3px solid #fff3d6;outline-offset:3px}
