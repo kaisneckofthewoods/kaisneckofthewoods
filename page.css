@@ -140,12 +140,8 @@
   .home .lp-in{min-height:calc(var(--v) + 76px);padding-bottom:16px;gap:clamp(12px,var(--v)*.06 - 28px,26px)}
   .home .lp-who{gap:clamp(4px,var(--v)*.04 - 24px,12px)}
   .lp.home.script h1{font-size:clamp(38px,var(--v)*.08 - 14px,min(54px,12.4cqi))}
-  /* "Kai's" sits above the round logo, in the space beside the music button. */
-  .home .lp-who{position:relative}
-  .home .lp-whose{position:absolute;inset:auto 0 100%;line-height:.9;pointer-events:none}
-  /* The playing tune's name would cover "Kai's", so here the button says Stop music. The other pages show the name. */
-  .lp-music.on:has(~.lp.home .lp-whose) span{font-size:0}
-  .lp-music.on:has(~.lp.home .lp-whose) span::after{content:"Stop music";font-size:15px}
+  /* "Kai's" sits in the top left corner, balancing the music button. */
+  .home .lp-whose{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 8px);left:20px;line-height:44px;font-size:1.05em}
   .lp.home.bio-font .lp-bio{font-size:min(22px,4.9cqi)}
   .home .lp-social{flex-wrap:nowrap;align-self:stretch}
   .home .lp-social a{flex:0 1 44px}
@@ -158,6 +154,5 @@
   .home .lp-tag{font-size:30px}
   .home .lp-foot{padding-top:16px}
 }
-@media(max-width:380px){.home .lp-whose{font-size:.86em}}
 /* page.js marks tiny screens once, so nothing jumps when the browser's bars slide away. */
 @media(max-width:599px){.tiny .home .lp-art{width:78%}.tiny .home .lp-about{font-size:14px}.tiny .home .lp-backdrop{background-size:100% 80%}}
