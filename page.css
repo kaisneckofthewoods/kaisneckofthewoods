@@ -138,12 +138,10 @@
   .lp{--v:min(100svh,var(--seen,100svh))}
   .lp img.lp-photo{--s:clamp(88px,var(--v)*.25 - 76px,144px);width:var(--s);height:var(--s)}
   .home .lp-in{min-height:calc(var(--v) + 76px);padding-bottom:16px;gap:clamp(12px,var(--v)*.06 - 28px,26px)}
-  /* The hills start just below the name, so the green letters stay on the dark sky. */
-  .home .lp-backdrop{background-size:auto 93%}
   .home .lp-who{gap:clamp(4px,var(--v)*.04 - 24px,12px)}
-  .lp.home.script h1{font-size:clamp(38px,var(--v)*.08 - 14px,min(54px,12.4cqi))}
+  .lp.home.script h1{font-size:clamp(38px,var(--v)*.08 - 14px,min(54px,12.4cqi));color:var(--ink)}
   /* "Kai's" is a smaller line of its own between the round logo and the rest of the name. */
-  .home .lp-whose{display:block;font-size:.66em;line-height:1;margin:.32em 0 .24em}
+  .home .lp-whose{display:block;font-size:.66em;line-height:1;margin:.32em 0 .24em;color:var(--title)}
   .lp.home.bio-font .lp-bio{font-size:min(22px,4.9cqi)}
   .home .lp-social{flex-wrap:nowrap;align-self:stretch}
   .home .lp-social a{flex:0 1 44px}
