@@ -53,6 +53,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:#002823;color:#ebd3a
     const raw = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['decrypt']);
     const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(f.iv) }, raw, bytes(f.data));
     const page = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    window.BLOG_KEY = key;   // Unlocks the published posts, which arrive separately.
     document.body.innerHTML = page.html; document.title = page.title;
     const s = document.createElement('script'); s.textContent = page.js; document.body.append(s);
   }
