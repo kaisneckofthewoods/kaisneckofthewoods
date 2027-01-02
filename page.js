@@ -142,7 +142,7 @@ window.LinkPage = (() => {
   }
   // On phones the doorways take whatever height is left on the screen, and each drawing follows its doorway.
   const sizes = new ResizeObserver(list => list.forEach(({ target }) => target.fit?.()));
-  const wrap = (el, cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', cls); el.replaceWith(g); g.append(el); };
+  const wrap = (el, cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', cls); el.replaceWith(g); g.append(el); return g; };
   // A soft light on each mushroom's spots, slowly breathing. Spots are the pale gold shapes that are slightly
   // see-through, which tells them apart from the moon and the sparkles. Each mushroom keeps its own time.
   const NS = 'http://www.w3.org/2000/svg';
@@ -172,6 +172,41 @@ window.LinkPage = (() => {
       top.after(g);
     }
   }
+  // The small loose pieces inside each doorway drift all the time, not only the ones that spill out. They are found by
+  // how they are drawn, so new exports need no special layer: small solid gold shapes that share a group only with
+  // other gold shapes (sparkles and music notes).
+  function float(svg) {
+    const world = svg.querySelector('[id$="World"]'), all = svg.getScreenCTM().inverse();
+    const gold = s => { const [r, g, b] = (s.style.fill.match(/\d+/g) || []).map(Number); return r > 215 && g > 185 && r - b > 30 && +(s.style.fillOpacity || 1) === 1; };
+    const found = [...world?.querySelectorAll('circle, ellipse, path') || []].filter(s => {
+      const b = s.getBoundingClientRect();
+      return !s.closest('clipPath') && gold(s) && b.width * all.a < 90 && b.height * all.d < 130 && [...s.parentNode.children].every(c => c.tagName === 'g' || gold(c));
+    });
+    found.forEach((el, i) => {
+      while (el.parentNode !== world && el.parentNode.children.length === 1 && !el.parentNode.hasAttribute('clip-path')) el = el.parentNode;
+      // Pieces can sit in groups of any scale, so this makes them all drift as far as the ones that spill out.
+      const m = el.parentNode.getScreenCTM(), far = 4 / all.a / Math.hypot(m.c, m.d);
+      wrap(el, `drift d${i % 4}`).style.setProperty('--far', far.toFixed(3));
+    });
+  }
+  // Marks the bristles of every paintbrush, so music.js can flick paint off them: a small group with a solid gold band and a see-through white shine.
+  function brushes(svg) {
+    const tint = s => (s.style.fill.match(/\d+/g) || []).map(Number), clear = s => +(s.style.fillOpacity || 1) < 1;
+    for (const g of svg.querySelectorAll('g')) {
+      const kin = [...g.children].filter(c => c.tagName !== 'g');
+      if (kin.length < 4 || kin.length > 8 || !kin.some(c => clear(c) && Math.min(...tint(c)) > 240) || !kin.some(c => { const [r, , b] = tint(c); return !clear(c) && r > 215 && r - b > 30; })) continue;
+      const top = c => c.getBoundingClientRect().top;
+      kin.filter(c => !clear(c)).reduce((a, c) => top(c) < top(a) ? c : a).classList.add('bristles');
+    }
+  }
+  // Sylvan Studio's sound bars, which music.js moves to the notes being played: tall narrow shapes in groups of their own kind.
+  function soundBars(svg) {
+    const all = svg.getScreenCTM().inverse();
+    const tall = s => { const b = s.getBoundingClientRect(), w = b.width * all.a, h = b.height * all.d; return /^(path|rect)$/.test(s.tagName) && s.style.fill !== 'none' && w > 25 && w < 70 && h > 150 && h > 3 * w; };
+    const found = [...svg.querySelectorAll('path, rect')].filter(s => !s.closest('clipPath') && s.parentNode.children.length > 1 && [...s.parentNode.children].every(tall));
+    const door = svg.parentNode.getBoundingClientRect();
+    for (const el of found) { const b = el.getBoundingClientRect(); wrap(el, 'sound-bar').dataset.x = ((b.left + b.width / 2 - door.left) / door.width).toFixed(3); }
+  }
   async function portal(box) {
     const src = box.dataset.art, key = src.replace(/\W+/g, '-');
     try {
@@ -188,9 +223,13 @@ window.LinkPage = (() => {
       box.fit?.();
       sizes.observe(box);
       const spill = svg.querySelector('[id$="Spill"]');
-      if (spill) wrap(spill, 'lp-spill');
       [...svg.querySelectorAll('[id$="Floating"] > *')].forEach((el, i) => wrap(el, `drift d${i % 4}`));
       box.replaceChildren(svg);
+      try { float(svg); } catch {}
+      if (/easel/.test(src)) try { brushes(svg); } catch {}
+      if (/sylvan/.test(src)) try { soundBars(svg); } catch {}
+      // Last, because computers squash the spill while it is hidden, which would spoil the measuring above.
+      if (spill) wrap(spill, 'lp-spill');
       if (/mossy/.test(src)) try { glow(svg, key); } catch {}
     } catch { delete art[src]; }
   }
