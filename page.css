@@ -113,7 +113,7 @@
 .lp-spill{transform-origin:100px 500px;transition:opacity .25s,scale .7s cubic-bezier(.3,1.4,.5,1)}
 .portal .drift{animation:drift 6s ease-in-out infinite alternate}
 .portal .d1{animation-delay:-1.7s}.portal .d2{animation-delay:-3.1s}.portal .d3{animation-delay:-4.4s}
-@keyframes drift{from{transform:translateY(5px)}to{transform:translateY(-9px)}}
+@keyframes drift{from{transform:translateY(calc(5px*var(--far,1)))}to{transform:translateY(calc(-9px*var(--far,1)))}}
 .spot-glow{opacity:.45;pointer-events:none;animation:breathe 6s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.08}to{opacity:.95}}
 /* With a mouse, each world stays inside its doorway until you point at it. */
