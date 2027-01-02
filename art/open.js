@@ -36,10 +36,20 @@ function ready(svg, kind) {
     const s = d.querySelector('svg'), g = s.querySelector(`[id^="${layer}"]`), v = s.viewBox.baseVal;
     const at = e => { const b = e.getBBox(), m = s.getCTM().inverse().multiply(e.getCTM()), q = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => new DOMPoint(b.x + b.width * i, b.y + b.height * j).matrixTransform(m)), X = q.map(p => p.x), Y = q.map(p => p.y), x = Math.min(...X), y = Math.min(...Y);
       return [(x - v.x) / v.width, (y - v.y) / v.height, (Math.max(...X) - x) / v.width, (Math.max(...Y) - y) / v.height]; };
-    if (g && kind === 'frame') { const b = at(g); if (b[2] > .1 && b[3] > .1) { art.box = b; g.remove(); art.text = svg = new XMLSerializer().serializeToString(s); } }
+    if (g && kind === 'frame') { const b = at(g); hole(s, g); if (b[2] > .1 && b[3] > .1) { art.box = b; g.remove(); art.text = svg = new XMLSerializer().serializeToString(s); } }
     if (g && kind === 'spots') art.spots = [...g.querySelectorAll('path,circle,ellipse,rect')].slice(0, 12).map(at);
     d.remove();
   }
   art.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   return art;
+}
+// The starter frames have a solid outline and shadow behind the opening. The site puts the painting behind the frame, so cut the painting's shape out of both.
+function hole(s, g) {
+  [...s.querySelectorAll('[id^="Outline"],[id^="Shadow"]')].forEach((e, i) => {
+    const m = e.getCTM().inverse().multiply(g.getCTM()), mask = document.createElementNS(s.namespaceURI, 'mask'), cut = g.cloneNode(true);
+    mask.id = 'opening-' + i; mask.setAttribute('maskUnits', 'userSpaceOnUse'); for (const [k, v] of [['x', -1e5], ['y', -1e5], ['width', 2e5], ['height', 2e5]]) mask.setAttribute(k, v);
+    mask.innerHTML = '<rect x="-100000" y="-100000" width="200000" height="200000" fill="#fff"/>'; cut.removeAttribute('id');
+    for (const c of [cut, ...cut.querySelectorAll('*')]) c.style.cssText = 'fill:#000;stroke:none;opacity:1;fill-opacity:1';
+    cut.setAttribute('transform', `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f]})`); mask.append(cut); s.prepend(mask); e.setAttribute('mask', `url(#${mask.id})`);
+  });
 }
