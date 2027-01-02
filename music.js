@@ -114,6 +114,17 @@ function stop() { clearInterval(timer); timer = 0; on.clear(); if (bus) for (con
 function go(p) { page = p; began = Math.ceil(next / 16) * 16; if (timer) set(wanted().filter(Boolean)); }
 // How many beats of the music you have heard so far, so drawings can move in time with it.
 const beat = () => timer ? (next - (nextAt - ac.currentTime + (ac.outputLatency || 0)) / (BEAT / 4)) / 4 : null;
+// How loud the notes around one spot are right now, from 0 to 1, with low notes on the left (x 0) and high ones on the right (x 1).
+// Every note of the motifs that are playing jumps up as it starts, then fades.
+function level(x) {
+  const now = beat(); if (now === null || now < 0) return 0;
+  let sum = 0;
+  for (const k of on) for (const [b, d, n, v] of TUNE[k]) {
+    const age = (now % LOOP - b + LOOP) % LOOP; if (age > 3 || age > now) continue;
+    sum += v * Math.min(1, age / .07) * Math.exp(-age * 1.5) * Math.exp(-((((n - 45) / 46 - x) / .17) ** 2));
+  }
+  return Math.min(1, sum);
+}
 document.addEventListener('visibilitychange', () => document.hidden && timer && stop());
 // One Sylvan Studio note on its own, for the songbook page, where every note on the staff can be plucked.
 function pluck(n, v) {
@@ -121,7 +132,7 @@ function pluck(n, v) {
   if (!timer) { bus.sylvan.gain.cancelScheduledValues(0); bus.sylvan.gain.value = 1; }
   PLAY.sylvan(ac, bus.sylvan, ac.currentTime + .02, .8, n, v);
 }
-return { pluck, TUNE, beat, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
+return { pluck, TUNE, beat, level, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
 })();
 
 // The button, the glowing doorways, and moving between pages without stopping the music.
@@ -129,6 +140,7 @@ window.MusicPage = (el, pages, start) => {
   if (!(window.AudioContext || window.webkitAudioContext)) return;
   const btn = document.createElement('button');
   let at = start;
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
   btn.className = 'lp-music'; btn.type = 'button';
   btn.innerHTML = '<i aria-hidden="true"><b></b><b></b><b></b></i><span></span>';
   document.body.prepend(btn);
@@ -139,6 +151,14 @@ window.MusicPage = (el, pages, start) => {
     btn.lastElementChild.textContent = playing ? SiteMusic.name() : 'Play music';
     for (const a of el.querySelectorAll('.lp-doors a')) a.classList.toggle('sings', playing && SiteMusic.on(a.dataset.page));
     el.querySelector('.lp-photo').classList.toggle('sings', playing);
+    el.classList.toggle('dancing', playing); if (playing && !dancing) dance();
+  }
+  // Moves the sound bars in the Sylvan Studio doorway to the music, and lets them settle when it stops.
+  let dancing = 0;
+  function dance() {
+    const playing = SiteMusic.playing() && !still.matches, at = SiteMusic.beat() || 0;
+    el.querySelectorAll('.sound-bar').forEach((bar, i) => { bar.style.transform = playing ? `scaleY(${(.8 + .36 * SiteMusic.level(+bar.dataset.x) + .03 * Math.sin(at * Math.PI / 2 + i * 1.9)).toFixed(3)})` : ''; });
+    dancing = playing ? requestAnimationFrame(dance) : 0;
   }
   function show(key) {
     at = key; LinkPage.render(el, pages, key); document.title = pages[key].name;

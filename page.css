@@ -114,6 +114,8 @@
 .portal .drift{animation:drift 6s ease-in-out infinite alternate}
 .portal .d1{animation-delay:-1.7s}.portal .d2{animation-delay:-3.1s}.portal .d3{animation-delay:-4.4s}
 @keyframes drift{from{transform:translateY(calc(5px*var(--far,1)))}to{transform:translateY(calc(-9px*var(--far,1)))}}
+/* Sound bars grow from the ground up. They ease back to how they are drawn when the music stops. */
+.sound-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s}.dancing .sound-bar{transition:none}
 .spot-glow{opacity:.45;pointer-events:none;animation:breathe 6s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.08}to{opacity:.95}}
 /* With a mouse, each world stays inside its doorway until you point at it. */
