@@ -189,6 +189,16 @@ window.LinkPage = (() => {
       wrap(el, `drift d${i % 4}`).style.setProperty('--far', far.toFixed(3));
     });
   }
+  // Marks the bristles of every paintbrush, so music.js can flick paint off them: a small group with a solid gold band and a see-through white shine.
+  function brushes(svg) {
+    const tint = s => (s.style.fill.match(/\d+/g) || []).map(Number), clear = s => +(s.style.fillOpacity || 1) < 1;
+    for (const g of svg.querySelectorAll('g')) {
+      const kin = [...g.children].filter(c => c.tagName !== 'g');
+      if (kin.length < 4 || kin.length > 8 || !kin.some(c => clear(c) && Math.min(...tint(c)) > 240) || !kin.some(c => { const [r, , b] = tint(c); return !clear(c) && r > 215 && r - b > 30; })) continue;
+      const top = c => c.getBoundingClientRect().top;
+      kin.filter(c => !clear(c)).reduce((a, c) => top(c) < top(a) ? c : a).classList.add('bristles');
+    }
+  }
   // Sylvan Studio's sound bars, which music.js moves to the notes being played: tall narrow shapes in groups of their own kind.
   function soundBars(svg) {
     const all = svg.getScreenCTM().inverse();
@@ -216,6 +226,7 @@ window.LinkPage = (() => {
       [...svg.querySelectorAll('[id$="Floating"] > *')].forEach((el, i) => wrap(el, `drift d${i % 4}`));
       box.replaceChildren(svg);
       try { float(svg); } catch {}
+      if (/easel/.test(src)) try { brushes(svg); } catch {}
       if (/sylvan/.test(src)) try { soundBars(svg); } catch {}
       // Last, because computers squash the spill while it is hidden, which would spoil the measuring above.
       if (spill) wrap(spill, 'lp-spill');

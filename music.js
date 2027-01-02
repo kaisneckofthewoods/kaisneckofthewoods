@@ -125,6 +125,11 @@ function level(x) {
   }
   return Math.min(1, sum);
 }
+// The notes of one page's motif that start between two moments, each with how high it is among that motif's notes (0 to 1) and how loud.
+function notes(key, from, to) {
+  const tune = TUNE[OF[key]], all = [...new Set(tune.map(n => n[2]))].sort((a, b) => a - b);
+  return tune.filter(([b]) => Math.floor((to - b) / LOOP) > Math.floor((from - b) / LOOP)).map(([, , n, loud]) => ({ high: all.indexOf(n) / (all.length - 1), loud }));
+}
 document.addEventListener('visibilitychange', () => document.hidden && timer && stop());
 // One Sylvan Studio note on its own, for the songbook page, where every note on the staff can be plucked.
 function pluck(n, v) {
@@ -132,7 +137,7 @@ function pluck(n, v) {
   if (!timer) { bus.sylvan.gain.cancelScheduledValues(0); bus.sylvan.gain.value = 1; }
   PLAY.sylvan(ac, bus.sylvan, ac.currentTime + .02, .8, n, v);
 }
-return { pluck, TUNE, beat, level, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
+return { pluck, TUNE, beat, level, notes, BEAT, toggle: () => timer ? stop() : play(), go, name, playing: () => !!timer, on: k => on.has(OF[k]), onchange: f => changed = f };
 })();
 
 // The button, the glowing doorways, and moving between pages without stopping the music.
@@ -151,14 +156,79 @@ window.MusicPage = (el, pages, start) => {
     btn.lastElementChild.textContent = playing ? SiteMusic.name() : 'Play music';
     for (const a of el.querySelectorAll('.lp-doors a')) a.classList.toggle('sings', playing && SiteMusic.on(a.dataset.page));
     el.querySelector('.lp-photo').classList.toggle('sings', playing);
-    el.classList.toggle('dancing', playing); if (playing && !dancing) dance();
+    el.classList.toggle('dancing', playing); if (playing && !dancing) dancing = requestAnimationFrame(dance);
   }
-  // Moves the sound bars in the Sylvan Studio doorway to the music, and lets them settle when it stops.
-  let dancing = 0;
-  function dance() {
-    const playing = SiteMusic.playing() && !still.matches, at = SiteMusic.beat() || 0;
-    el.querySelectorAll('.sound-bar').forEach((bar, i) => { bar.style.transform = playing ? `scaleY(${(.8 + .36 * SiteMusic.level(+bar.dataset.x) + .03 * Math.sin(at * Math.PI / 2 + i * 1.9)).toFixed(3)})` : ''; });
-    dancing = playing ? requestAnimationFrame(dance) : 0;
+  // Everything in the doorways that follows the music: the sound bars in Sylvan Studio, glowing spores in the Mossy Den and
+  // flicked paint in the Eclectic Easel. The last two start with that brand's own melody, one puff or splash for each note.
+  let dancing = 0, heard = null, then = 0, bits = [];
+  const MAGIC = { 'mossy-den': ['.spot-glow', spores], 'eclectic-easel': ['.bristles', splash] };
+  const rand = (a, b) => a + Math.random() * (b - a), pick = list => list[Math.floor(Math.random() * list.length)];
+  function dance(now) {
+    const playing = SiteMusic.playing() && !still.matches, beat = SiteMusic.beat() || 0, gap = Math.min(.05, (now - then) / 1000 || 0);
+    then = now;
+    el.querySelectorAll('.sound-bar').forEach((bar, i) => { bar.style.transform = playing ? `scaleY(${(.8 + .36 * SiteMusic.level(+bar.dataset.x) + .03 * Math.sin(beat * Math.PI / 2 + i * 1.9)).toFixed(3)})` : ''; });
+    if (playing && heard !== null && beat - heard < 1) for (const key in MAGIC) if (SiteMusic.on(key)) for (const n of SiteMusic.notes(key, heard, beat)) play(key, n);
+    heard = playing ? beat : null;
+    draw(gap);
+    dancing = playing || bits.length || el.querySelector('.lp-magic') ? requestAnimationFrame(dance) : 0;
+  }
+  // Sets off one mushroom or brush for a note: low notes on the left, high ones on the right. Ones hidden in the spill wait their turn.
+  function play(key, { high, loud }) {
+    const door = el.querySelector(`.portal[data-page="${key}"] .lp-art`), [what, go] = MAGIC[key]; if (!door) return;
+    const spill = door.querySelector('.lp-spill'), out = spill && getComputedStyle(spill).opacity > .5, box = door.getBoundingClientRect(), u = box.width / 200;
+    const list = [...door.querySelectorAll(what)].filter(e => out || !spill?.contains(e)).map(e => [e, e.getBoundingClientRect()]).sort((a, b) => a[1].left + a[1].right - b[1].left - b[1].right);
+    if (!list.length) return;
+    const [e, r] = list[Math.min(list.length - 1, Math.floor(high * list.length))];
+    // Everything is measured in two-hundredths of the doorway's width, from its top left corner.
+    go(door, e, { x: (r.left + r.width / 2 - box.left) / u, y: (r.top - box.top) / u, w: r.width / u, h: r.height / u }, loud);
+  }
+  function spores(door, e, at, loud) {
+    e.animate([{ opacity: 1, filter: 'brightness(1.5)' }, { opacity: .5, filter: 'brightness(1)' }], { duration: 900, easing: 'ease-out' });
+    const size = Math.min(1, .45 + at.w / 90);
+    for (let i = Math.round(5 + 4 * loud); i--;) bits.push({ door, glow: 1, c: pick(['255,43,181', '255,130,214', '255,227,176']), x: at.x + rand(-.4, .4) * at.w, y: at.y + rand(.1, .6) * at.h, vx: rand(-11, 11), vy: -rand(14, 44) * size, r: rand(1.1, 2.7) * size, t: 0, life: rand(1.6, 3), sway: rand(0, 6) });
+  }
+  function splash(door, e, at, loud) {
+    // Gold brushes throw blues, and blue brushes throw gold and pale blue, so the paint always shows up.
+    const [r, , blue] = getComputedStyle(e).fill.match(/\d+/g).map(Number), size = Math.min(1, .5 + at.h / 90), y = at.y + at.h * .38;
+    const paint = r > blue ? ['89,142,196', '0,110,214', '150,196,240'] : ['235,211,160', '235,211,160', '150,196,240'], main = pick(paint);
+    bits.push({ door, arms: Array.from({ length: 8 }, () => rand(.75, 1.3)), c: main, x: at.x + rand(-2, 2), y, r: rand(8, 10) * size, t: 0, life: 2.3, turn: rand(0, 6) });
+    for (let i = 7; i--;) { const a = rand(-3.5, .4), d = rand(13, 27) * size; bits.push({ door, arms: Array(6).fill(.75), c: Math.random() < .6 ? main : pick(paint), x: at.x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: rand(1.5, 3.8) * size, t: -d / 200, life: rand(1.5, 2.4), turn: 0 }); }
+    for (let i = Math.round(9 + 5 * loud); i--;) { const a = rand(-2.9, -.25), v = rand(40, 95) * size; bits.push({ door, c: pick(paint), x: at.x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(1.3, 3.2) * size, t: 0, life: rand(.9, 1.4) }); }
+  }
+  function draw(gap) {
+    for (const key in MAGIC) {
+      const door = el.querySelector(`.portal[data-page="${key}"] .lp-art`), mine = bits.filter(b => b.door === door);
+      let cv = door?.querySelector('.lp-magic');
+      if (!door || !mine.length) { cv?.remove(); continue; }
+      if (!cv) { cv = document.createElement('canvas'); cv.className = 'lp-magic'; door.append(cv); }
+      const box = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(box.width * dpr), H = Math.round(box.height * dpr), g = cv.getContext('2d');
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const u = W / 300, tall = H / 1.3 / u, spill = door.querySelector('.lp-spill');
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(u, 0, 0, u, 50 * u, .1 * H / 1.3); g.save();
+      // While the world is tucked inside its doorway, so are these.
+      if (spill && getComputedStyle(spill).opacity < .5) { g.beginPath(); g.roundRect(0, 0, 200, tall, [100, 100, 6, 6]); g.clip(); }
+      for (const b of mine) {
+        b.t += gap; if (b.t < 0) continue;
+        const left = Math.max(0, 1 - b.t / b.life);
+        if (b.glow) {
+          b.x += (b.vx + 7 * Math.sin(b.t * 2.4 + b.sway)) * gap; b.y += b.vy * gap; b.vx *= 1 - gap; b.vy *= 1 - .35 * gap;
+          const R = b.r * 4, q = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, R), a = Math.min(1, b.t * 7) * left;
+          q.addColorStop(0, `rgba(255,246,228,${a})`); q.addColorStop(.2, `rgba(${b.c},${.85 * a})`); q.addColorStop(1, `rgba(${b.c},0)`);
+          g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(b.x - R, b.y - R, 2 * R, 2 * R); g.globalCompositeOperation = 'source-over';
+        } else {
+          g.fillStyle = `rgba(${b.c},${Math.min(1, left * 2.5)})`; g.beginPath();
+          if (b.arms) {
+            // A splat: a wobbly blob whose arms reach out and dip back in.
+            const n = b.arms.length, pop = b.r * Math.min(1, b.t * 11) * (1 + .18 * Math.max(0, 1 - b.t * 4)), p = (i, k) => { const a = i / n * 6.2832 + b.turn; return [b.x + Math.cos(a) * k * pop, b.y + Math.sin(a) * k * pop]; };
+            g.moveTo(...p(-.5, .7)); b.arms.forEach((arm, i) => g.bezierCurveTo(...p(i - .2, .7), ...p(i - .36, arm * 1.2), ...p(i, arm * 1.15)) || g.bezierCurveTo(...p(i + .36, arm * 1.2), ...p(i + .2, .7), ...p(i + .5, .7)));
+          }
+          else { b.vy += 120 * gap; b.x += b.vx * gap; b.y += b.vy * gap; g.ellipse(b.x, b.y, b.r * (1 + Math.hypot(b.vx, b.vy) / 110), b.r * .85, Math.atan2(b.vy, b.vx), 0, 6.2832); }
+          g.fill();
+        }
+      }
+      g.restore();
+    }
+    bits = bits.filter(b => b.t < b.life && b.door.isConnected);
   }
   function show(key) {
     at = key; LinkPage.render(el, pages, key); document.title = pages[key].name;
