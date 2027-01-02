@@ -39,4 +39,9 @@ The three doorways on the main page are the SVG files in `img/portals`, exported
 
 ## Art that updates itself
 
-A helper on the artist's computer sends changed SVG exports to `art-src`. Then `.github/workflows/art.yml` runs `art-tools/update.py`, which checks each file, writes the site's copy to `art/` or `img/portals/`, and lists it in `art/art.json`. The blogs read that list when they open, and draw their built-in version of anything that isn't in it. `art/status.json` says how each file went. To add a kind of art, add it to `art-tools/files.json` and its starter file's SHA-256 to `art-tools/starters.json`.
+A helper on the artist's computer (`art-tools/helper`) watches a folder and sends changed SVG exports here.
+
+- The doorways in `art-tools/files.json` go to `art-src`. Then `.github/workflows/art.yml` runs `art-tools/update.py`, which checks each one and writes the site's copy to `img/portals`. `art/status.json` says how each went.
+- Art for the pages with a password, in `art-tools/locked.json`, is checked and encrypted on the computer with that password, and lands in `art/` as `.locked` files listed in `art/art.json`. The pages open it with `art/open.js`, and draw their built-in version of anything that isn't there. `art-tools/check.txt` lets the helper tell a mistyped password.
+
+To add a kind of art, add it to one of those lists and its starter file's SHA-256 to `art-tools/starters.json`. Never commit an unencrypted drawing for a page that still has a password.

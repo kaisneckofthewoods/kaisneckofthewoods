@@ -1,3 +1,4 @@
 art-src/** -text
 art/** -text
 img/portals/** -text
+art-tools/helper/** -text
