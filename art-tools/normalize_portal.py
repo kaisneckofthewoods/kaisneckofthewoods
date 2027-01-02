@@ -12,15 +12,15 @@ W=float(r.get('viewBox').split()[2]); H=float(r.get('viewBox').split()[3])
 ARCH='matrix(4,0,0,4,120,-600)'; kind=lambda e:e.tag.split('}')[-1]
 up={c:e for e in r.iter() for c in e}; arch=next((e for e in r.iter() if e.get('transform')==ARCH),None)
 if arch is not None and up[arch] is not r:
-    dx=dy=0.; e=arch
+    # The doorway may have been moved or resized on the page. That's the layout's business (layout.py), so only its own drawing is kept here.
+    e=arch
     while up[e] is not r:
         e=up[e]; t=e.get('transform')
         if t:
-            m=re.fullmatch(r'matrix\(1,0,0,1,([-\d.e]+),([-\d.e]+)\)',t); assert m,'the whole doorway was resized or turned'
-            dx+=float(m[1]); dy+=float(m[2])
+            m=re.fullmatch(r'matrix\(([-\d.e]+),([-\d.e]+),([-\d.e]+),([-\d.e]+),[-\d.e]+,[-\d.e]+\)',t); assert m,'the whole doorway was turned'
+            a,b,c_,d=map(float,m.groups()); assert abs(b)+abs(c_)<1e-3*abs(a) and abs(a/d-1)<.01,'the whole doorway was turned or stretched'
         for c in e: assert c in up and (c is arch or arch in list(c.iter()) or kind(c)=='clipPath' or (c.get('id')or'').startswith('Canvas-size')),'something is drawn outside the doorway\'s own group: '+(c.get('id') or kind(c))
-    assert abs(dx)<.5 and abs(dy)<.5,'the whole doorway was moved inside its page'
-    i=list(r).index(e); r.remove(e); r.insert(i,arch)
+    i=list(r).index(e); r.remove(e); r.insert(i,arch); W,H=1040.,1600.
 k=round(W/1040*24)/24                      # 300 DPI on a 96 DPI canvas is 4.1667; the viewBox itself is rounded
 assert abs(W-1040*k)<2 and abs(H-1600*k)<2, 'canvas is not 1040 x 1600'
 S=4*k; X0=120*k; Y0=-600*k

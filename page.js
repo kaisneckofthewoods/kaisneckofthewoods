@@ -4,6 +4,9 @@ if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) {
   history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
 }
 
+// The main page's arrangement can come from Affinity (art-tools/layout.py). Until it's switched on for everyone, it only shows at the address ending in /?try
+if (/[?&]try\b/.test(location.search)) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="layout-try.css?${Date.now()}">`);
+
 window.LinkPage = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c) ? c : d;
