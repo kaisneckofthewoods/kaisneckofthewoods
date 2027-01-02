@@ -1,0 +1,30 @@
+# When the helper sends new art to art-src, check it and put it on the site.
+name: Update art
+on:
+  push:
+    branches: [main]
+    paths: ['art-src/**']
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: art }
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 -I art-tools/update.py
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art img/portals
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update the site's art"
+          for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+          test -z "$(git log origin/main..HEAD --oneline)"
+          # A push made by a workflow doesn't rebuild the site by itself, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
