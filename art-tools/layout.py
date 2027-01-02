@@ -1,6 +1,7 @@
 """Turns the "Main page layout" export from Affinity into CSS that moves and resizes the main page's pieces to match.
 Only positions and sizes are read, never the drawings: each piece is compared with where it sits in the file nobody had moved
-anything in yet (layout/main.json), so a piece that wasn't touched stays exactly as page.css has it. Computers only, not phones.
+anything in yet (layout/main.json), so a piece that wasn't touched stays exactly as page.css has it. Computers and phones each have
+their own page in the file, their own export and their own CSS file (layout/main.json, layout/phone.json).
 To remake main.json after the page or the Affinity file changes: measure the page, then layout.py --base main.json export.svg"""
 import json, math, re, sys
 import xml.etree.ElementTree as E
@@ -82,7 +83,7 @@ def read(root):
             if here and here not in found:
                 one = words(c, m) if here != 'Music button' else None
                 if not one:
-                    p = points(c, m, 'portal' in SITE[here]['css'] and ' span' not in SITE[here]['css'])
+                    p = 'portal' in SITE[here]['css'] and ' span' not in SITE[here]['css'] and points(c, m, True) or points(c, m)
                     if not p: continue
                     x, y = min(a for a, _ in p), min(b for _, b in p); one = dict(x=x, y=y, w=max(a for a, _ in p)-x, h=max(b for _, b in p)-y)
                 found[here] = one
@@ -91,18 +92,31 @@ def read(root):
     SITE = read.site; PIECES = {plain(n): n for n in SITE}
     walk(root, (1, 0, 0, 1, 0, 0))
     if not page: raise Problem('The layer "Page size (keep)" is missing, so the site can\'t tell where things are.')
-    k = WIDE/(page[2]-page[0])
+    k = read.wide/(page[2]-page[0])
     return {n: {**p, 'x': (p['x']-page[0])*k, 'y': (p['y']-page[1])*k, 'w': p['w']*k, 'h': p['h']*k} for n, p in found.items()}
 
-WIDE, HIGH, ZOOM = 1540, 740, .68   # the window main.json was measured in, and how much page.css shrinks the page there
+# The window each page was measured in, how much page.css shrinks the page there, and how close to the edges pieces may go, are in css().
 # How much page.css shrinks the page in taller and shorter windows.
 STEPS = [(1, '(min-height:1080.02px)'), (.9, '(min-height:965.02px) and (max-height:1080px)'), (.8, '(min-height:855.02px) and (max-height:965px)'),
          (.75, '(min-height:800.02px) and (max-height:855px)'), (.68, '(min-height:690.02px) and (max-height:800px)'), (.6, '(max-height:690px)')]
-EDGE, LOW = 24, HIGH+14   # the Share button starts just below LOW
 
-def css(root, site):
+# Phones show one arrangement, made for 440 x 772, and shrink or grow all of it together (--fit comes from page.js).
+# These sizes are what page.css works out to on that screen.
+PHONE = '''.lp.home{--v:772px}
+.lp-music~.lp.home .lp-in{width:440px;max-width:none;padding-top:74px;zoom:var(--fit,1)}
+.lp.home.script h1{font-size:54px}
+.lp.home.bio-font .lp-bio{font-size:21.56px}
+.lp.home.bio-font .lp-doors span{font-size:19px;margin-top:40.8px}
+.lp.home .lp-art{max-height:304.3px}
+.tiny .lp.home .lp-whose{margin:.32em 0 .24em}
+.tiny .lp.home .lp-art{width:100%}
+.tiny .lp.home .lp-about{font-size:15px}
+'''
+
+def css(root, site, phone=False):
     """Returns the CSS for an export and a note about it, or stops with a Problem if the new layout wouldn't work."""
-    read.site = site; new = read(root); move, box, notes, changed = {}, {}, [], []
+    WIDE, HIGH, ZOOM, EDGE, LOW = (440, 772, 1, 4, 782) if phone else (1540, 740, .68, 24, 754)   # LOW: the Share button starts just below
+    read.site, read.wide = site, WIDE; new = read(root); move, box, notes, changed = {}, {}, [], []
     for n, s in site.items():
         was, now = s['file'], new.get(n); move[n] = (1, 0, 0); box[n] = s['box']
         if not now: notes.append(f'"{n}" is hidden, renamed or deleted in the file, so it stays where it was.'); continue
@@ -115,7 +129,7 @@ def css(root, site):
         if not .5 <= k <= 2.5: raise Problem(f'"{n}" is {"too small to read or tap" if k < 1 else "more than two and a half times its size"}.')
         move[n] = (k, x, y); b = s['box']; box[n] = [k*b[0]+x, k*b[1]+y, k*b[2], k*b[3]]; changed.append(n)
     for n in changed:
-        x, y, w, h = box[n]; edge = 12 if n == 'Music button' else EDGE
+        x, y, w, h = box[n]; edge = min(12, EDGE) if n == 'Music button' else EDGE
         if x < edge or x+w > WIDE-edge or y < 4 or y+h > LOW: raise Problem(f'"{n}" is off the page or too close to its edge.')
     def over(a, b): return max(0, min(a[0]+a[2], b[0]+b[2])-max(a[0], b[0]))*max(0, min(a[1]+a[3], b[1]+b[3])-max(a[1], b[1]))/min(a[2]*a[3], b[2]*b[3])
     for n in changed:
@@ -136,23 +150,25 @@ def css(root, site):
     out = ''
     half = max(max(WIDE/2-b[0], b[0]+b[2]-WIDE/2) for n, b in box.items() if n != top)
     wide = lambda z: max(820, math.ceil(2*half*z/ZOOM+20))
-    if rules: out += '@media '+','.join(f'(min-width:{wide(z)}px) and {h}' for z, h in STEPS)+'{\n'+'\n'.join(rules)+'\n}\n'
+    if rules and phone: out += '@media (max-width:599px){\n'+PHONE+'\n'.join(rules)+'\n}\n'
+    elif rules: out += '@media '+','.join(f'(min-width:{wide(z)}px) and {h}' for z, h in STEPS)+'{\n'+'\n'.join(rules)+'\n}\n'
     if top in changed:
         # This button keeps its distance from the sides of the window it is nearest to, or from the middle.
         x, y, w, h = box[top]; k = move[top][0]; mid = x+w/2-WIDE/2; W, H = site[top]['box'][2:]
         side = f'right:{f(WIDE-x-w)}px;transform-origin:100%' if mid > WIDE/6 else f'right:auto;left:{f(x)}px;transform-origin:0' if mid < -WIDE/6 else f'right:auto;left:calc(50% + {f(mid-W/2)}px);transform-origin:50%'
         tall, up = (f'top:auto;bottom:{f(HIGH-y-h)}px', ' 100%') if y+h/2 > HIGH/2 else (f'top:{f(y)}px', ' 0')
         reach = WIDE/2-abs(mid)+w/2 if abs(mid) > WIDE/6 else 0
+        if phone: out += f'@media (max-width:599px){{.lp-music:has(~.home){{zoom:var(--fit,1);{side}{up};{tall};scale:{f(k)}}}}}\n'
         need = 1100 if y < 60 else WIDE-60   # lower down it could meet the page in narrower windows
-        out += f'@media (min-width:{max(need, math.ceil(2*reach))}px){{.lp-music:has(~.home){{{side}{up};{tall};scale:{f(k)}}}}}\n'
+        if not phone: out += f'@media (min-width:{max(need, math.ceil(2*reach))}px){{.lp-music:has(~.home){{{side}{up};{tall};scale:{f(k)}}}}}\n'
     notes.insert(0, 'Moved or resized: '+', '.join(changed)+'.' if changed else 'Everything is in its original place.')
-    return '/* Made by art-tools/layout.py from the "Main page layout" export. Don\'t edit by hand. */\n'+out, ' '.join(notes)
+    return f'/* Made by art-tools/layout.py from the "Main page {"phone " if phone else ""}layout" export. Don\'t edit by hand. */\n'+out, ' '.join(notes)
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--base':
-        site = json.load(open(sys.argv[2])); read.site = site; new = read(E.parse(sys.argv[3]).getroot())
+    args = [a for a in sys.argv[1:] if a != '--base']; phone = 'phone' in args[0]; site = json.load(open(args[0])); root = E.parse(args[1]).getroot()
+    if '--base' in sys.argv:
+        read.site, read.wide = site, 440 if phone else 1540; new = read(root)
         missing = [n for n in site if n not in new]; assert not missing, missing
         for n in site: site[n]['file'] = {k: round(v, 3) if k != 'text' else v for k, v in new[n].items()}
-        json.dump(site, open(sys.argv[2], 'w'), indent=1); print(len(site), 'pieces')
-    else:
-        text, note = css(E.parse(sys.argv[2]).getroot(), json.load(open(sys.argv[1]))); print(text, note, sep='\n')
+        json.dump(site, open(args[0], 'w'), indent=1); print(len(site), 'pieces')
+    else: print(*css(root, site, phone), sep='\n')

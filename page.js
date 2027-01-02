@@ -5,7 +5,7 @@ if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) {
 }
 
 // The main page's arrangement comes from Affinity (art-tools/layout.py). The newest export shows at the address ending in /?try; visitors see layout.css.
-if (/[?&]try\b/.test(location.search)) document.getElementById('layout')?.setAttribute('href', `layout-try.css?${Date.now()}`);
+if (/[?&]try\b/.test(location.search)) for (const k of ['layout', 'layout-phone']) document.getElementById(k)?.setAttribute('href', `${k}-try.css?${Date.now()}`);
 
 window.LinkPage = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -244,6 +244,7 @@ window.LinkPage = (() => {
     seenWidth = innerWidth;
     const root = document.documentElement;
     root.style.setProperty('--seen', innerHeight + 'px');
+    root.style.setProperty('--fit', Math.min(innerWidth / 440, innerHeight / 772).toFixed(4));   // for a phone layout from Affinity
     root.classList.toggle('tiny', innerHeight <= 620);
   };
   see();

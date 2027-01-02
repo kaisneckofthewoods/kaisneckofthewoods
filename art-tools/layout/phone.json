@@ -1,0 +1,394 @@
+{
+ "Profile picture": {
+  "css": ".lp-halo",
+  "at": [
+   161.5,
+   74
+  ],
+  "box": [
+   161.5,
+   74,
+   117,
+   117
+  ],
+  "file": {
+   "x": 162.007,
+   "y": 74.51,
+   "w": 115.981,
+   "h": 115.981
+  }
+ },
+ "Neck of the Woods": {
+  "css": "h1",
+  "at": [
+   65.34,
+   197.88
+  ],
+  "box": [
+   65.34,
+   242.03,
+   309.31,
+   59
+  ],
+  "file": {
+   "x": 65.323,
+   "y": 282.749,
+   "w": 47.756,
+   "h": 47.756,
+   "text": "Neck of the Woods"
+  }
+ },
+ "Kai's": {
+  "css": ".lp-whose",
+  "in": "Neck of the Woods",
+  "at": [
+   65.34,
+   207.95
+  ],
+  "box": [
+   187.59,
+   203.95,
+   64.8,
+   39
+  ],
+  "file": {
+   "x": 187.58,
+   "y": 231.259,
+   "w": 31.53,
+   "h": 31.53,
+   "text": "Kai's"
+  }
+ },
+ "Currently in the desert": {
+  "css": ".lp-bio",
+  "at": [
+   25.09,
+   304.05
+  ],
+  "box": [
+   25.09,
+   305.05,
+   389.81,
+   26
+  ],
+  "file": {
+   "x": 25.091,
+   "y": 325.019,
+   "w": 21.547,
+   "h": 21.547,
+   "text": "Currently in the desert but my soul is a lush forest."
+  }
+ },
+ "Tranquil nature shots": {
+  "css": ".lp-about",
+  "at": [
+   100.66,
+   338.95
+  ],
+  "box": [
+   100.66,
+   339.95,
+   238.67,
+   18
+  ],
+  "file": {
+   "x": 100.537,
+   "y": 354.76,
+   "w": 15.016,
+   "h": 15.016,
+   "text": "Tranquil nature shots and cinematics"
+  }
+ },
+ "Stay a while": {
+  "css": ".lp-tag",
+  "at": [
+   20,
+   717.69
+  ],
+  "box": [
+   150.5,
+   716.69,
+   138.98,
+   38
+  ],
+  "file": {
+   "x": 150.478,
+   "y": 742.887,
+   "w": 30.015,
+   "h": 30.015,
+   "text": "Stay a while."
+  }
+ },
+ "Music button": {
+  "css": ".lp-music",
+  "at": [
+   299.64,
+   14
+  ],
+  "box": [
+   299.64,
+   14,
+   126.36,
+   44
+  ],
+  "file": {
+   "x": 300.383,
+   "y": 14.75,
+   "w": 124.858,
+   "h": 42.5
+  }
+ },
+ "Eclectic Easel": {
+  "css": ".portal[data-page=\"eclectic-easel\"]",
+  "at": [
+   23,
+   429.89
+  ],
+  "box": [
+   23,
+   429.89,
+   119.33,
+   207.8
+  ],
+  "file": {
+   "x": 1.0,
+   "y": 417.891,
+   "w": 163.328,
+   "h": 257.797
+  }
+ },
+ "Eclectic Easel name": {
+  "css": ".portal[data-page=\"eclectic-easel\"] span",
+  "in": "Eclectic Easel",
+  "at": [
+   36.55,
+   678.48
+  ],
+  "box": [
+   36.55,
+   676.48,
+   92.22,
+   23
+  ],
+  "file": {
+   "x": 36.533,
+   "y": 693.9,
+   "w": 19.01,
+   "h": 19.01,
+   "text": "Eclectic Easel"
+  }
+ },
+ "Mossy Den": {
+  "css": ".portal[data-page=\"mossy-den\"]",
+  "at": [
+   160.33,
+   429.89
+  ],
+  "box": [
+   160.33,
+   429.89,
+   119.33,
+   207.8
+  ],
+  "file": {
+   "x": 138.328,
+   "y": 417.891,
+   "w": 163.328,
+   "h": 257.797
+  }
+ },
+ "Mossy Den name": {
+  "css": ".portal[data-page=\"mossy-den\"] span",
+  "in": "Mossy Den",
+  "at": [
+   182.7,
+   678.48
+  ],
+  "box": [
+   182.7,
+   676.48,
+   74.58,
+   23
+  ],
+  "file": {
+   "x": 182.682,
+   "y": 693.895,
+   "w": 19.005,
+   "h": 19.005,
+   "text": "Mossy Den"
+  }
+ },
+ "Sylvan Studio": {
+  "css": ".portal[data-page=\"sylvan-studio\"]",
+  "at": [
+   297.66,
+   429.89
+  ],
+  "box": [
+   297.66,
+   429.89,
+   119.34,
+   207.8
+  ],
+  "file": {
+   "x": 275.656,
+   "y": 417.891,
+   "w": 163.344,
+   "h": 257.797
+  }
+ },
+ "Sylvan Studio name": {
+  "css": ".portal[data-page=\"sylvan-studio\"] span",
+  "in": "Sylvan Studio",
+  "at": [
+   308.66,
+   678.48
+  ],
+  "box": [
+   308.66,
+   676.48,
+   97.34,
+   23
+  ],
+  "file": {
+   "x": 308.646,
+   "y": 693.896,
+   "w": 19.006,
+   "h": 19.006,
+   "text": "Sylvan Studio"
+  }
+ },
+ "YouTube": {
+  "css": ".lp-social a[aria-label=\"Youtube\"]",
+  "at": [
+   66,
+   367.58
+  ],
+  "box": [
+   77,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 76.993,
+   "y": 381.83,
+   "w": 22.007,
+   "h": 15.506
+  }
+ },
+ "Instagram": {
+  "css": ".lp-social a[aria-label=\"Instagram\"]",
+  "at": [
+   110,
+   367.58
+  ],
+  "box": [
+   121,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 120.999,
+   "y": 378.579,
+   "w": 22.007,
+   "h": 22.008
+  }
+ },
+ "TikTok": {
+  "css": ".lp-social a[aria-label=\"Tiktok\"]",
+  "at": [
+   154,
+   367.58
+  ],
+  "box": [
+   165,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 166.433,
+   "y": 378.578,
+   "w": 19.12,
+   "h": 22.008
+  }
+ },
+ "Facebook": {
+  "css": ".lp-social a[aria-label=\"Facebook\"]",
+  "at": [
+   198,
+   367.58
+  ],
+  "box": [
+   209,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 209.001,
+   "y": 378.62,
+   "w": 22.007,
+   "h": 21.927
+  }
+ },
+ "Threads": {
+  "css": ".lp-social a[aria-label=\"Threads\"]",
+  "at": [
+   242,
+   367.58
+  ],
+  "box": [
+   253,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 254.341,
+   "y": 378.578,
+   "w": 19.31,
+   "h": 22.009
+  }
+ },
+ "Snapchat": {
+  "css": ".lp-social a[aria-label=\"Snapchat\"]",
+  "at": [
+   286,
+   367.58
+  ],
+  "box": [
+   297,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 296.999,
+   "y": 379.306,
+   "w": 22.006,
+   "h": 20.555
+  }
+ },
+ "Pinterest": {
+  "css": ".lp-social a[aria-label=\"Pinterest\"]",
+  "at": [
+   330,
+   367.58
+  ],
+  "box": [
+   341,
+   378.58,
+   22,
+   22
+  ],
+  "file": {
+   "x": 341.019,
+   "y": 378.578,
+   "w": 21.954,
+   "h": 22.008
+  }
+ }
+}

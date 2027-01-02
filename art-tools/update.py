@@ -43,7 +43,7 @@ for name, spec in json.loads((TOOLS / 'files.json').read_text()).items():
     status[name] = s = dict(sha=hashlib.sha256(path.read_bytes()).hexdigest())
     try:
         if 'layout' in spec:
-            text, note = layout.css(load(path), json.loads((TOOLS / f"layout/{spec['key']}.json").read_text()))
+            text, note = layout.css(load(path), json.loads((TOOLS / f"layout/{spec['key']}.json").read_text()), spec['key'] == 'phone')
             (ROOT / spec['layout']).write_text(text); s.update(ok=True, note=note); continue
         text, note = make(path); s.update(ok=True, note=note); (ROOT / f"img/portals/{spec['key']}.svg").write_text(text)
     except Exception as e:
