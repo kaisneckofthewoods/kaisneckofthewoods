@@ -36,3 +36,7 @@ Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
 The three doorways on the main page are the SVG files in `img/portals`, exported from Affinity. To change one, replace its file with a new export. Keep the 1040 x 1600 canvas and the layer names (`...-World`, `...-Frame`, `...-Spill`, `...-Floating`), because the page uses them to show the spill on hover, move the floating bits and stretch the arch on phones. In the Mossy Den drawing, pale gold shapes (like `#ebd3a0`) at 85% opacity are the mushroom spots, and the page gives them their pulsing glow.
 
 `img/hills.svg` is the drawing behind the main page. It is set as `backdrop` in `config.js` and replaces the scenery at the bottom of the page; take that line out to bring the scenery back. Keep `preserveAspectRatio="none"` in the file, so very wide screens can stretch it.
+
+## Art that updates itself
+
+A helper on the artist's computer sends changed SVG exports to `art-src`. Then `.github/workflows/art.yml` runs `art-tools/update.py`, which checks each file, writes the site's copy to `art/` or `img/portals/`, and lists it in `art/art.json`. The blogs read that list when they open, and draw their built-in version of anything that isn't in it. `art/status.json` says how each file went. To add a kind of art, add it to `art-tools/files.json` and its starter file's SHA-256 to `art-tools/starters.json`.
