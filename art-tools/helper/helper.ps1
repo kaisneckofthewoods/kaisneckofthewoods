@@ -16,8 +16,10 @@ $Utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Note($text) {
   $line = (Get-Date -Format 'yyyy-MM-dd h:mm tt') + '  ' + $text
-  $old = @(); if (Test-Path -LiteralPath $Log) { $old = @(Get-Content -LiteralPath $Log -Encoding UTF8 | Select-Object -First 200) }
-  try { [IO.File]::WriteAllLines($Log, [string[]](@($line) + $old), $Utf8) } catch { }
+  try {
+    $old = @(); if (Test-Path -LiteralPath $Log) { $old = @(Get-Content -LiteralPath $Log -Encoding UTF8 | Select-Object -First 200) }
+    [IO.File]::WriteAllLines($Log, [string[]](@($line) + $old), $Utf8)
+  } catch { }   # A briefly locked log (OneDrive, an open editor) must not stop the helper.
 }
 function SiteGit {
   # Git writes its progress to the error stream, which is not a failure here. The exit code says how it went.
@@ -59,7 +61,7 @@ function Trouble($file, $spec) {
   if ($doc.SelectNodes("//*[local-name()='script' or local-name()='foreignObject' or local-name()='iframe']").Count) { return 'This file has a script or a web page in it, which the site does not allow.' }
   if ($doc.SelectNodes("//@*[starts-with(local-name(), 'on')]").Count) { return 'This file has a script in it, which the site does not allow.' }
   foreach ($a in $doc.SelectNodes("//@*[local-name()='href']")) { if ($a.Value.Trim() -notmatch '^(#|data:image/)') { return 'This file links to something outside itself. Embed pictures when you export.' } }
-  $v = @($root.GetAttribute('viewBox') -split '[\s,]+' | Where-Object { $_ } | ForEach-Object { [double]::Parse($_, [Globalization.CultureInfo]::InvariantCulture) })
+  try { $v = @($root.GetAttribute('viewBox') -split '[\s,]+' | Where-Object { $_ } | ForEach-Object { [double]::Parse($_, [Globalization.CultureInfo]::InvariantCulture) }) } catch { $v = @() }
   if ($v.Count -ne 4 -or $v[2] -le 0 -or $v[3] -le 0) { return 'The file has no page size (viewBox). Export it as SVG from Affinity again.' }
   $cw = [double]$spec.canvas[0]; $ch = [double]$spec.canvas[1]
   if ([Math]::Abs(($v[2] / $v[3]) / ($cw / $ch) - 1) -gt 0.03) { return "The page is a different shape than the original ($($v[2]) x $($v[3]), should be like $cw x $ch). Keep the page size from the starter file." }
