@@ -92,7 +92,11 @@
 @keyframes beat{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .lp-doors a{transition:transform .15s,box-shadow 1.2s}
 .lp-doors a.sings{animation:glow 3s ease-in-out infinite}
-.lp-photo{transition:box-shadow 1.2s}.lp-photo.sings{box-shadow:0 0 34px -2px var(--accent)}
+/* The glow behind the round logo is a round gradient that fades in. A fading box-shadow here showed square edges on phones. */
+.lp-who{position:relative;z-index:0}
+.lp-halo{position:relative;display:grid}
+.lp-halo::before{content:"";position:absolute;z-index:-1;inset:-44px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(closest-side,var(--accent) calc(100% - 46px),color-mix(in srgb,var(--accent) 45%,transparent) calc(100% - 44px),color-mix(in srgb,var(--accent) 28%,transparent) calc(100% - 36px),color-mix(in srgb,var(--accent) 14%,transparent) calc(100% - 28px),color-mix(in srgb,var(--accent) 6%,transparent) calc(100% - 20px),color-mix(in srgb,var(--accent) 2%,transparent) calc(100% - 12px),transparent calc(100% - 2px))}
+.lp-halo:has(.sings)::before{opacity:1}
 @keyframes glow{0%,100%{box-shadow:0 0 20px -4px var(--d3)}50%{box-shadow:0 0 38px 3px var(--d3)}}
 @media(prefers-reduced-motion:reduce){.lp-music i b{animation:none!important}.lp-doors a.sings{animation:none;box-shadow:0 0 30px 0 var(--d3)}}
 #page:focus{outline:none}
