@@ -4,7 +4,7 @@ Connected links pages, in the style of Linktree. Plain HTML, CSS and JavaScript,
 
 - `index.html`: Kai's Neck of the Woods, the main page, with a doorway to each other page
 - `eclectic-easel.html`, `mossy-den.html`, `sylvan-studio.html`: the brand pages
-- `blog.html`: the blog page, a tree whose leaves are posts. Until it opens to everyone, its content is encrypted in `blog.locked` and needs a password. Both files are built elsewhere, so don't edit them by hand. The main page has no button to it yet: add `"blog": "Blog Tree",` to the `index` page in `config.js` to show one in the top left corner
+- `blog.html`: the blog page, a willow whose glowing orbs are posts. Until it opens to everyone, its content is encrypted in `blog.locked` and needs a password. Both files are built elsewhere, so don't edit them by hand. The main page has no button to it yet: add `"blog": "Blog Tree",` to the `index` page in `config.js` to show one in the top left corner
 - `eclectic-easel/blog.html`: the Eclectic Easel blog, a gallery wall where each painting is a post. Locked the same way as the blog, and built elsewhere too. No page links to it yet
 - `sylvan-studio/blog.html`: the Sylvan Studio blog, a music staff where each glowing note is a post. Locked the same way, and built elsewhere too. No page links to it yet
 - `mossy-den/blog.html`: the Mossy Den blog, a mushroom network where each mushroom is a post. Locked the same way, and built elsewhere too. No page links to it yet
