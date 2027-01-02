@@ -1,16 +1,5 @@
 {
   "Portals/Eclectic Easel.svg": {"kind": "portal", "key": "eclectic-easel"},
   "Portals/Mossy Den.svg": {"kind": "portal", "key": "mossy-den"},
-  "Portals/Sylvan Studio.svg": {"kind": "portal", "key": "sylvan-studio"},
-  "Willow/Whole willow.svg": {"kind": "willow", "key": "willow", "canvas": [1600, 1245]},
-  "Gallery frames/Frame - wide gold.svg": {"kind": "frame", "key": "frame-wide-gold", "canvas": [320, 252]},
-  "Gallery frames/Frame - tall gold.svg": {"kind": "frame", "key": "frame-tall-gold", "canvas": [198, 259]},
-  "Gallery frames/Frame - tall blue.svg": {"kind": "frame", "key": "frame-tall-blue", "canvas": [198, 259]},
-  "Gallery frames/Frame - square gold.svg": {"kind": "frame", "key": "frame-square-gold", "canvas": [222, 234]},
-  "Gallery frames/Frame - square blue.svg": {"kind": "frame", "key": "frame-square-blue", "canvas": [222, 234]},
-  "Gallery frames/Frame - round gold.svg": {"kind": "frame", "key": "frame-round-gold", "canvas": [262, 274]},
-  "Mushrooms/Mushroom - pink.svg": {"kind": "picture", "key": "mushroom-pink", "canvas": [144, 178]},
-  "Mushrooms/Mushroom - gold, newest post.svg": {"kind": "picture", "key": "mushroom-gold", "canvas": [144, 178]},
-  "Music notes/Note on the staff.svg": {"kind": "picture", "key": "note", "canvas": [44, 48]},
-  "Music notes/Note in the moon, newest post.svg": {"kind": "picture", "key": "note-moon", "canvas": [44, 48]}
+  "Portals/Sylvan Studio.svg": {"kind": "portal", "key": "sylvan-studio"}
 }
