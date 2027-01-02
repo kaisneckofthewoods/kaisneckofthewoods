@@ -116,8 +116,8 @@
 @keyframes drift{from{transform:translateY(calc(5px*var(--far,1)))}to{transform:translateY(calc(-9px*var(--far,1)))}}
 /* Where music.js draws the glowing spores and flying paint. It hangs over the arch by a quarter on each side. */
 .lp-magic{position:absolute;left:-25%;top:-10%;width:150%;height:130%;pointer-events:none}
-/* Sound bars grow from the ground up. They ease back to how they are drawn when the music stops. */
-.sound-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s}.dancing .sound-bar{transition:none}
+/* Sound bars grow from the ground up. music.js moves them. */
+.sound-bar{transform-box:fill-box;transform-origin:50% 100%}
 .spot-glow{opacity:.45;pointer-events:none;animation:breathe 6s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.08}to{opacity:.95}}
 /* With a mouse, each world stays inside its doorway until you point at it. */

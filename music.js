@@ -114,14 +114,15 @@ function stop() { clearInterval(timer); timer = 0; on.clear(); if (bus) for (con
 function go(p) { page = p; began = Math.ceil(next / 16) * 16; if (timer) set(wanted().filter(Boolean)); }
 // How many beats of the music you have heard so far, so drawings can move in time with it.
 const beat = () => timer ? (next - (nextAt - ac.currentTime + (ac.outputLatency || 0)) / (BEAT / 4)) / 4 : null;
-// How loud the notes around one spot are right now, from 0 to 1, with low notes on the left (x 0) and high ones on the right (x 1).
-// Every note of the motifs that are playing jumps up as it starts, then fades.
-function level(x) {
-  const now = beat(); if (now === null || now < 0) return 0;
+// How loud one page's own motif is around one spot right now, from 0 to 1, with its low notes on the left (x 0) and high ones on
+// the right (x 1). Every note jumps up as it starts, then fades.
+function level(key, x) {
+  const now = beat(), tune = TUNE[OF[key]]; if (now === null || now < 0 || !on.has(OF[key])) return 0;
+  const all = tune.map(n => n[2]), low = Math.min(...all), span = Math.max(...all) - low;
   let sum = 0;
-  for (const k of on) for (const [b, d, n, v] of TUNE[k]) {
+  for (const [b, , n, v] of tune) {
     const age = (now % LOOP - b + LOOP) % LOOP; if (age > 3 || age > now) continue;
-    sum += v * Math.min(1, age / .07) * Math.exp(-age * 1.5) * Math.exp(-((((n - 45) / 46 - x) / .17) ** 2));
+    sum += v * Math.min(1, age / .07) * Math.exp(-age * 1.7) * (.25 + .75 * Math.exp(-((((n - low) / span - x) / .24) ** 2)));
   }
   return Math.min(1, sum);
 }
@@ -156,21 +157,26 @@ window.MusicPage = (el, pages, start) => {
     btn.lastElementChild.textContent = playing ? SiteMusic.name() : 'Play music';
     for (const a of el.querySelectorAll('.lp-doors a')) a.classList.toggle('sings', playing && SiteMusic.on(a.dataset.page));
     el.querySelector('.lp-photo').classList.toggle('sings', playing);
-    el.classList.toggle('dancing', playing); if (playing && !dancing) dancing = requestAnimationFrame(dance);
+    if (!dancing) dancing = requestAnimationFrame(dance);
   }
   // Everything in the doorways that follows the music: the sound bars in Sylvan Studio, glowing spores in the Mossy Den and
   // flicked paint in the Eclectic Easel. The last two start with that brand's own melody, one puff or splash for each note.
-  let dancing = 0, heard = null, then = 0, bits = [];
+  let dancing = 0, heard = null, then = 0, bits = [], lively = 0;
   const MAGIC = { 'mossy-den': ['.spot-glow', spores], 'eclectic-easel': ['.bristles', splash] };
   const rand = (a, b) => a + Math.random() * (b - a), pick = list => list[Math.floor(Math.random() * list.length)];
   function dance(now) {
     const playing = SiteMusic.playing() && !still.matches, beat = SiteMusic.beat() || 0, gap = Math.min(.05, (now - then) / 1000 || 0);
     then = now;
-    el.querySelectorAll('.sound-bar').forEach((bar, i) => { bar.style.transform = playing ? `scaleY(${(.8 + .36 * SiteMusic.level(+bar.dataset.x) + .03 * Math.sin(beat * Math.PI / 2 + i * 1.9)).toFixed(3)})` : ''; });
+    // A slow wave rolls through the sound bars all the time. When Sylvan Studio's own melody plays, they leap to its notes instead.
+    lively += ((playing && SiteMusic.on('sylvan-studio') ? 1 : 0) - lively) * Math.min(1, gap * 3);
+    el.querySelectorAll('.sound-bar').forEach(bar => {
+      const x = +bar.dataset.x, wave = .965 + .04 * Math.sin(now / 900 - x * 6), leap = .72 + .46 * SiteMusic.level('sylvan-studio', x) + .02 * Math.sin(now / 300 - x * 6);
+      bar.style.transform = still.matches ? '' : `scaleY(${(wave + (leap - wave) * lively).toFixed(4)})`;
+    });
     if (playing && heard !== null && beat - heard < 1) for (const key in MAGIC) if (SiteMusic.on(key)) for (const n of SiteMusic.notes(key, heard, beat)) play(key, n);
     heard = playing ? beat : null;
     draw(gap);
-    dancing = playing || bits.length || el.querySelector('.lp-magic') ? requestAnimationFrame(dance) : 0;
+    dancing = playing || bits.length || el.querySelector('.lp-magic') || (at === 'index' && !still.matches) ? requestAnimationFrame(dance) : 0;
   }
   // Sets off one mushroom or brush for a note: low notes on the left, high ones on the right. Ones hidden in the spill wait their turn.
   function play(key, { high, loud }) {
