@@ -98,7 +98,7 @@ WIDE, HIGH, ZOOM = 1540, 740, .68   # the window main.json was measured in, and 
 # How much page.css shrinks the page in taller and shorter windows.
 STEPS = [(1, '(min-height:1080.02px)'), (.9, '(min-height:965.02px) and (max-height:1080px)'), (.8, '(min-height:855.02px) and (max-height:965px)'),
          (.75, '(min-height:800.02px) and (max-height:855px)'), (.68, '(min-height:690.02px) and (max-height:800px)'), (.6, '(max-height:690px)')]
-EDGE = 24
+EDGE, LOW = 24, HIGH+14   # the Share button starts just below LOW
 
 def css(root, site):
     """Returns the CSS for an export and a note about it, or stops with a Problem if the new layout wouldn't work."""
@@ -116,7 +116,7 @@ def css(root, site):
         move[n] = (k, x, y); b = s['box']; box[n] = [k*b[0]+x, k*b[1]+y, k*b[2], k*b[3]]; changed.append(n)
     for n in changed:
         x, y, w, h = box[n]; edge = 12 if n == 'Music button' else EDGE
-        if x < edge or x+w > WIDE-edge or y < 4 or y+h > HIGH-4: raise Problem(f'"{n}" is off the page or too close to its edge.')
+        if x < edge or x+w > WIDE-edge or y < 4 or y+h > LOW: raise Problem(f'"{n}" is off the page or too close to its edge.')
     def over(a, b): return max(0, min(a[0]+a[2], b[0]+b[2])-max(a[0], b[0]))*max(0, min(a[1]+a[3], b[1]+b[3])-max(a[1], b[1]))/min(a[2]*a[3], b[2]*b[3])
     for n in changed:
         for o in site:
