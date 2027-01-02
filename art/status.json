@@ -1,1 +1,17 @@
-{}
+{
+ "Portals/Eclectic Easel.svg": {
+  "sha": "5f90f2aacafab945a051fde3bb7080bf1e3f61c064a614b186904dfabbad399d",
+  "ok": true,
+  "note": ""
+ },
+ "Portals/Mossy Den.svg": {
+  "sha": "3440660562d3623f9c9d3aef3e95937b244de8f3d9d66211a37237cd535ebb7a",
+  "ok": true,
+  "note": ""
+ },
+ "Portals/Sylvan Studio.svg": {
+  "sha": "8e5ed9e8314563b2bfb1d34b4acb597381c4dd2b287484ae84b9d8b0b8995573",
+  "ok": true,
+  "note": ""
+ }
+}
