@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1040 1600" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+<svg width="100%" height="100%" viewBox="0 0 1040 1600" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;">
     <g transform="matrix(1,0,0,1,-3318,-1689)">
         <g id="Mossy-Den" affinity:id="Mossy Den">
             <rect id="Canvas-size--keep-" affinity:id="Canvas size (keep)" x="3318" y="1689" width="1040" height="1600" style="fill:none;"/>
@@ -15,34 +15,33 @@
                                 <g clip-path="url(#_clip1)">
                                     <rect x="0" y="161.02" width="200" height="338.98" style="fill:url(#_Radial2);"/>
                                     <g transform="matrix(0.9831,0,0,0.9831,1.695,6.78)">
-                                        <g transform="matrix(1,0,0,1,-4.005086,-38)">
+                                        <g transform="matrix(1.000134,0,0,1.000134,-4.008033,-38.029206)">
                                             <circle cx="104" cy="300" r="82" style="fill:rgb(255,0,168);fill-opacity:0.16;"/>
                                         </g>
-                                        <g transform="matrix(1,0,0,1,-4.005086,-38)">
+                                        <g transform="matrix(0.775298,0,0,0.775298,18.999548,29.046294)">
+                                            <circle cx="104" cy="300" r="82" style="fill:rgb(255,0,168);fill-opacity:0.16;"/>
+                                        </g>
+                                        <g transform="matrix(0.835886,0,0,0.835886,13.073784,11.245267)">
                                             <circle cx="104" cy="300" r="54" style="fill:rgb(255,0,168);fill-opacity:0.2;"/>
                                         </g>
-                                        <g transform="matrix(1,0,0,1,-0.005086,0)">
-                                            <circle cx="100" cy="262" r="30" style="fill:none;stroke:rgb(204,115,174);stroke-opacity:0.75;stroke-width:2.5px;"/>
-                                            <circle cx="100" cy="262" r="48" style="fill:none;stroke:rgb(204,115,174);stroke-opacity:0.61;stroke-width:2.5px;"/>
-                                            <circle cx="100" cy="262" r="68" style="fill:none;stroke:rgb(204,115,174);stroke-opacity:0.47;stroke-width:2.5px;"/>
-                                            <circle cx="100" cy="262" r="90" style="fill:none;stroke:rgb(204,115,174);stroke-opacity:0.33;stroke-width:2.5px;"/>
-                                            <circle cx="100" cy="262" r="114" style="fill:none;stroke:rgb(204,115,175);stroke-opacity:0.19;stroke-width:2.5px;"/>
+                                        <g transform="matrix(0.494468,0,0,0.494468,48.581268,113.670702)">
+                                            <circle cx="104" cy="300" r="54" style="fill:rgb(255,0,168);fill-opacity:0.2;"/>
                                         </g>
                                         <g transform="matrix(1,0,0,1,-0.005086,0)">
                                             <circle cx="100" cy="262" r="19" style="fill:rgb(235,211,160);"/>
                                         </g>
                                         <g transform="matrix(1,0,0,1,0,67)">
-                                            <path d="M28,-10C36,60 18,120 30,214M62,-10C56,50 70,90 60,158M150,-10C142,60 160,110 148,190M180,-10C186,70 170,150 180,236" style="fill:none;fill-rule:nonzero;stroke:rgb(115,0,76);stroke-width:4px;stroke-linecap:round;"/>
+                                            <path d="M28,-10C36,60 18,120 30,214M62,-10C56,50 70,90 60,158M150,-10C142,60 160,110 148,190M180,-10C186,70 170,150 180,236" style="fill:none;fill-rule:nonzero;stroke:rgb(115,0,76);stroke-width:4px;"/>
                                         </g>
                                         <g transform="matrix(1,0,0,1,0,75.798341)">
-                                            <ellipse cx="30" cy="214" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="24" cy="150" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="60" cy="158" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="64" cy="96" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="148" cy="190" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="152" cy="128" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="180" cy="236" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
-                                            <ellipse cx="177" cy="170" rx="7" ry="10" style="fill:rgb(162,0,107);"/>
+                                            <ellipse cx="30" cy="214" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="24" cy="150" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="60" cy="158" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="64" cy="96" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="148" cy="190" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="152" cy="128" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="180" cy="236" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
+                                            <ellipse cx="177" cy="170" rx="7" ry="10" style="fill:rgb(130,0,70);"/>
                                         </g>
                                         <path d="M0,330C30,290 60,316 90,322C120,328 160,288 200,318L200,500L0,500L0,330Z" style="fill:rgb(77,0,50);fill-rule:nonzero;"/>
                                         <path d="M0,372C40,346 76,366 110,366C144,366 170,350 200,364L200,500L0,500L0,372Z" style="fill:rgb(106,0,70);fill-rule:nonzero;"/>
@@ -161,7 +160,7 @@
                             </g>
                         </g>
                     </g>
-                    <path id="Mossy-Frame" d="M0,500L0,261.02C-0,206.162 45.142,161.02 100,161.02C154.858,161.02 200,206.162 200,261.02L200,494C200,498 198,500 194,500L6,500C2,500 0,498 0,494L0,500Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,0,168);stroke-width:2px;"/>
+                    <path id="Mossy-Frame" d="M0,500L0,261.02C-0,206.162 45.142,161.02 100,161.02C154.858,161.02 200,206.162 200,261.02L200,494C200,498 198,500 194,500L6,500C2,500 0,498 0,494L0,500Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,0,168);stroke-width:2px;stroke-linecap:butt;"/>
                     <g id="Mossy-Spill" transform="matrix(1,0,0,1,0,500)">
                         <g>
                             <circle cx="0" cy="-4" r="15" style="fill:rgb(110,0,73);"/>
