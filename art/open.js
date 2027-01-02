@@ -25,6 +25,11 @@ export default async function openArt(want) {
 // Finds where the painting goes in a frame, and where a mushroom's spots are, as fractions of the page.
 function ready(svg, kind) {
   svg = svg.replace(/^[^]*?(?=<svg[\s>])/, ''); const art = { text: svg };
+  // The willow's ground runs on past the page, all the way to the window's edges. An Affinity slice cuts it at the page, so take that cut off.
+  if (kind === 'willow') {
+    const d = new DOMParser().parseFromString(svg, 'image/svg+xml'), g = d.querySelector('[id^="Willow-Ground"]');
+    if (g && !d.querySelector('parsererror')) { for (let e = g.parentElement; e; e = e.parentElement) e.removeAttribute('clip-path'); art.text = svg = new XMLSerializer().serializeToString(d.documentElement); }
+  }
   const layer = kind === 'frame' ? 'Painting-goes-here' : kind === 'spots' ? 'Spots' : '';
   if (layer) {
     const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-9999px;top:0;width:900px;height:900px;visibility:hidden'; d.innerHTML = svg; document.body.append(d);
