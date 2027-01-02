@@ -1,13 +1,15 @@
 """Checks the doorway drawings in art-src and makes the site's copies in img/portals. Run by .github/workflows/art.yml.
 A file with a problem is left out: the site keeps the copy it had. art/status.json tells the helper on the artist's computer how each file went.
-Art for the locked pages doesn't come through here: the helper encrypts it before it leaves the computer (see art/open.js)."""
+Art for the locked pages doesn't come through here: the helper encrypts it before it leaves the computer (see art/open.js).
+A file with "layout" in files.json isn't shown: layout.py reads where its pieces are and writes that CSS file."""
 import hashlib, json, pathlib, re, subprocess, sys, tempfile
 import xml.etree.ElementTree as E
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS, SRC, OUT = ROOT / 'art-tools', ROOT / 'art-src', ROOT / 'art'
 for p, u in (('', 'http://www.w3.org/2000/svg'), ('xlink', 'http://www.w3.org/1999/xlink'), ('serif', 'http://www.serif.com/')): E.register_namespace(p, u)
 tag = lambda e: e.tag.split('}')[-1] if isinstance(e.tag, str) else ''
-class Problem(Exception): pass
+sys.path.insert(0, str(TOOLS)); import layout
+Problem = layout.Problem
 
 def load(path):
     if path.stat().st_size > 4_000_000: raise Problem('The file is over 4 MB. Try exporting without large photos in it.')
@@ -40,6 +42,9 @@ for name, spec in json.loads((TOOLS / 'files.json').read_text()).items():
     if spec['kind'] != 'portal' or not path.exists(): continue
     status[name] = s = dict(sha=hashlib.sha256(path.read_bytes()).hexdigest())
     try:
+        if 'layout' in spec:
+            text, note = layout.css(load(path), json.loads((TOOLS / f"layout/{spec['key']}.json").read_text()))
+            (ROOT / spec['layout']).write_text(text); s.update(ok=True, note=note); continue
         text, note = make(path); s.update(ok=True, note=note); (ROOT / f"img/portals/{spec['key']}.svg").write_text(text)
     except Exception as e:
         s.update(ok=False, note=str(e) if isinstance(e, Problem) else 'The site could not read this file. Ask Claude to look at it.')

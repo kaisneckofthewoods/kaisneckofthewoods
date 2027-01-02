@@ -1,5 +1,6 @@
 {
   "Portals/Eclectic Easel.svg": {"kind": "portal", "key": "eclectic-easel"},
   "Portals/Mossy Den.svg": {"kind": "portal", "key": "mossy-den"},
-  "Portals/Sylvan Studio.svg": {"kind": "portal", "key": "sylvan-studio"}
+  "Portals/Sylvan Studio.svg": {"kind": "portal", "key": "sylvan-studio"},
+  "Portals/Main page layout.svg": {"kind": "portal", "key": "main", "layout": "layout-try.css"}
 }

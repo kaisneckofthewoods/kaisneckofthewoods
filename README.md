@@ -44,4 +44,6 @@ A helper on the artist's computer (`art-tools/helper`) watches a folder and send
 - The doorways in `art-tools/files.json` go to `art-src`. Then `.github/workflows/art.yml` runs `art-tools/update.py`, which checks each one and writes the site's copy to `img/portals`. `art/status.json` says how each went.
 - Art for the pages with a password, in `art-tools/locked.json`, is checked and encrypted on the computer with that password, and lands in `art/` as `.locked` files listed in `art/art.json`. The pages open it with `art/open.js`, and draw their built-in version of anything that isn't there. `art-tools/check.txt` lets the helper tell a mistyped password.
 
+- The layout: `Portals/Main page layout.svg` is an export of the whole main page with its layers named. `art-tools/layout.py` compares where each piece sits with `art-tools/layout/main.json` and writes the moves and sizes as CSS, for computers only. A layout that would put a piece off the page or on top of another is left out. It is on trial: it goes to `layout-try.css`, which the main page only loads at the address ending in `/?try`.
+
 To add a kind of art, add it to one of those lists and its starter file's SHA-256 to `art-tools/starters.json`. Never commit an unencrypted drawing for a page that still has a password.
